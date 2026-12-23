@@ -122,16 +122,20 @@ func (c *change) schedule(ctx context.Context, cmd *pb.Command, closing bool) er
 		if err != nil {
 			return err
 		}
-		return c.InsertStepTask(ctx, store.InsertStepTaskParams{
-			RunID: c.run.ID, CommandID: id, Queue: c.run.Queue, Name: s.Name, Input: json.RawMessage(s.Input),
-			MaxAttempts: s.Retry.MaxAttempts, Backoff: policy, StartToClose: interval(s.StartToClose.AsDuration()),
+		c.tasks = append(c.tasks, func() error {
+			return c.InsertStepTask(ctx, store.InsertStepTaskParams{
+				RunID: c.run.ID, CommandID: id, Queue: c.run.Queue, Name: s.Name, Input: json.RawMessage(s.Input),
+				MaxAttempts: s.Retry.MaxAttempts, Backoff: policy, StartToClose: interval(s.StartToClose.AsDuration()),
+			})
 		})
+		return nil
 	case *pb.Command_StartTimer:
 		d := k.StartTimer.Duration.AsDuration()
 		if err := c.add(history.TimerStarted, id, "", history.Timer{Millis: d.Milliseconds()}); err != nil || closing {
 			return err
 		}
-		return c.InsertTimer(ctx, store.InsertTimerParams{RunID: c.run.ID, CommandID: id, Delay: interval(d)})
+		c.startTimer(ctx, id, d)
+		return nil
 	case *pb.Command_WaitSignal:
 		wait := history.SignalWait{Name: k.WaitSignal.Name}
 		if limit := k.WaitSignal.Limit; limit != nil {
@@ -141,9 +145,16 @@ func (c *change) schedule(ctx context.Context, cmd *pb.Command, closing bool) er
 		if err := c.add(history.SignalWaitStarted, id, "", wait); err != nil || closing || wait.Millis == nil {
 			return err
 		}
-		return c.InsertTimer(ctx, store.InsertTimerParams{RunID: c.run.ID, CommandID: id, Delay: interval(k.WaitSignal.Limit.AsDuration())})
+		c.startTimer(ctx, id, k.WaitSignal.Limit.AsDuration())
+		return nil
 	}
 	return fmt.Errorf("%w: command %d has no kind", ErrInvalid, id)
+}
+
+func (c *change) startTimer(ctx context.Context, id int64, d time.Duration) {
+	c.tasks = append(c.tasks, func() error {
+		return c.InsertTimer(ctx, store.InsertTimerParams{RunID: c.run.ID, CommandID: id, Delay: interval(d)})
+	})
 }
 
 func (c *change) close(ctx context.Context, d *pb.CloseRun) error {

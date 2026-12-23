@@ -138,6 +138,18 @@ message GetHistoryRequest {
 message GetHistoryResponse {
   repeated Event events = 1;
 }
+message SignalWorkflowRequest {
+  string workflow_id = 1;
+  string name = 2;
+  // Sending the same signal ID again changes nothing.
+  string signal_id = 3;
+  string payload = 4;
+}
+message SignalWorkflowResponse {}
+message CancelWorkflowRequest {
+  string workflow_id = 1;
+}
+message CancelWorkflowResponse {}
 message PollWorkflowTaskRequest {
   string queue = 1;
   string worker_id = 2;
@@ -194,6 +206,8 @@ service StepwellService {
   rpc GetRun(GetRunRequest) returns (GetRunResponse);
   rpc ListRuns(ListRunsRequest) returns (ListRunsResponse);
   rpc GetHistory(GetHistoryRequest) returns (GetHistoryResponse);
+  rpc SignalWorkflow(SignalWorkflowRequest) returns (SignalWorkflowResponse);
+  rpc CancelWorkflow(CancelWorkflowRequest) returns (CancelWorkflowResponse);
 
   rpc PollWorkflowTask(PollWorkflowTaskRequest) returns (PollWorkflowTaskResponse);
   rpc CompleteWorkflowTask(CompleteWorkflowTaskRequest) returns (CompleteWorkflowTaskResponse);

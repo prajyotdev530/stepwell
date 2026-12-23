@@ -140,6 +140,14 @@ func (s service) GetHistory(ctx context.Context, r *pb.GetHistoryRequest) (*pb.G
 	return &pb.GetHistoryResponse{Events: toEvents(events)}, nil
 }
 
+func (s service) SignalWorkflow(ctx context.Context, r *pb.SignalWorkflowRequest) (*pb.SignalWorkflowResponse, error) {
+	return &pb.SignalWorkflowResponse{}, apiError(s.e.SignalWorkflow(ctx, r.WorkflowId, r.Name, r.SignalId, json.RawMessage(r.Payload)))
+}
+
+func (s service) CancelWorkflow(ctx context.Context, r *pb.CancelWorkflowRequest) (*pb.CancelWorkflowResponse, error) {
+	return &pb.CancelWorkflowResponse{}, apiError(s.e.CancelWorkflow(ctx, r.WorkflowId))
+}
+
 func (s service) PollWorkflowTask(ctx context.Context, r *pb.PollWorkflowTaskRequest) (*pb.PollWorkflowTaskResponse, error) {
 	tasks, err := s.e.PollWorkflowTasks(ctx, r.Queue, r.WorkerId, r.MaxTasks)
 	if err != nil {

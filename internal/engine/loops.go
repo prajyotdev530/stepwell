@@ -3,6 +3,7 @@ package engine
 import (
 	"context"
 	"errors"
+	"sync"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -14,7 +15,10 @@ import (
 // Run does the work no worker asks for, until ctx is done. Every server runs it; the row
 // locks decide which one acts.
 func (e *Engine) Run(ctx context.Context) {
-	e.every(ctx, time.Second, "fail exhausted steps", e.failExhausted)
+	var wg sync.WaitGroup
+	wg.Go(func() { e.every(ctx, time.Second, "fail exhausted steps", e.failExhausted) })
+	wg.Go(func() { e.every(ctx, 100*time.Millisecond, "fire timers", e.fireTimers) })
+	wg.Wait()
 }
 
 func (e *Engine) every(ctx context.Context, interval time.Duration, what string, do func(context.Context) error) {

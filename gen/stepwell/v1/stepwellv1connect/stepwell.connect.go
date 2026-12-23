@@ -44,6 +44,12 @@ const (
 	// StepwellServiceGetHistoryProcedure is the fully-qualified name of the StepwellService's
 	// GetHistory RPC.
 	StepwellServiceGetHistoryProcedure = "/stepwell.v1.StepwellService/GetHistory"
+	// StepwellServiceSignalWorkflowProcedure is the fully-qualified name of the StepwellService's
+	// SignalWorkflow RPC.
+	StepwellServiceSignalWorkflowProcedure = "/stepwell.v1.StepwellService/SignalWorkflow"
+	// StepwellServiceCancelWorkflowProcedure is the fully-qualified name of the StepwellService's
+	// CancelWorkflow RPC.
+	StepwellServiceCancelWorkflowProcedure = "/stepwell.v1.StepwellService/CancelWorkflow"
 	// StepwellServicePollWorkflowTaskProcedure is the fully-qualified name of the StepwellService's
 	// PollWorkflowTask RPC.
 	StepwellServicePollWorkflowTaskProcedure = "/stepwell.v1.StepwellService/PollWorkflowTask"
@@ -73,6 +79,8 @@ type StepwellServiceClient interface {
 	GetRun(context.Context, *v1.GetRunRequest) (*v1.GetRunResponse, error)
 	ListRuns(context.Context, *v1.ListRunsRequest) (*v1.ListRunsResponse, error)
 	GetHistory(context.Context, *v1.GetHistoryRequest) (*v1.GetHistoryResponse, error)
+	SignalWorkflow(context.Context, *v1.SignalWorkflowRequest) (*v1.SignalWorkflowResponse, error)
+	CancelWorkflow(context.Context, *v1.CancelWorkflowRequest) (*v1.CancelWorkflowResponse, error)
 	PollWorkflowTask(context.Context, *v1.PollWorkflowTaskRequest) (*v1.PollWorkflowTaskResponse, error)
 	CompleteWorkflowTask(context.Context, *v1.CompleteWorkflowTaskRequest) (*v1.CompleteWorkflowTaskResponse, error)
 	FailWorkflowTask(context.Context, *v1.FailWorkflowTaskRequest) (*v1.FailWorkflowTaskResponse, error)
@@ -115,6 +123,18 @@ func NewStepwellServiceClient(httpClient connect.HTTPClient, baseURL string, opt
 			httpClient,
 			baseURL+StepwellServiceGetHistoryProcedure,
 			connect.WithSchema(stepwellServiceMethods.ByName("GetHistory")),
+			connect.WithClientOptions(opts...),
+		),
+		signalWorkflow: connect.NewClient[v1.SignalWorkflowRequest, v1.SignalWorkflowResponse](
+			httpClient,
+			baseURL+StepwellServiceSignalWorkflowProcedure,
+			connect.WithSchema(stepwellServiceMethods.ByName("SignalWorkflow")),
+			connect.WithClientOptions(opts...),
+		),
+		cancelWorkflow: connect.NewClient[v1.CancelWorkflowRequest, v1.CancelWorkflowResponse](
+			httpClient,
+			baseURL+StepwellServiceCancelWorkflowProcedure,
+			connect.WithSchema(stepwellServiceMethods.ByName("CancelWorkflow")),
 			connect.WithClientOptions(opts...),
 		),
 		pollWorkflowTask: connect.NewClient[v1.PollWorkflowTaskRequest, v1.PollWorkflowTaskResponse](
@@ -168,6 +188,8 @@ type stepwellServiceClient struct {
 	getRun               *connect.Client[v1.GetRunRequest, v1.GetRunResponse]
 	listRuns             *connect.Client[v1.ListRunsRequest, v1.ListRunsResponse]
 	getHistory           *connect.Client[v1.GetHistoryRequest, v1.GetHistoryResponse]
+	signalWorkflow       *connect.Client[v1.SignalWorkflowRequest, v1.SignalWorkflowResponse]
+	cancelWorkflow       *connect.Client[v1.CancelWorkflowRequest, v1.CancelWorkflowResponse]
 	pollWorkflowTask     *connect.Client[v1.PollWorkflowTaskRequest, v1.PollWorkflowTaskResponse]
 	completeWorkflowTask *connect.Client[v1.CompleteWorkflowTaskRequest, v1.CompleteWorkflowTaskResponse]
 	failWorkflowTask     *connect.Client[v1.FailWorkflowTaskRequest, v1.FailWorkflowTaskResponse]
@@ -207,6 +229,24 @@ func (c *stepwellServiceClient) ListRuns(ctx context.Context, req *v1.ListRunsRe
 // GetHistory calls stepwell.v1.StepwellService.GetHistory.
 func (c *stepwellServiceClient) GetHistory(ctx context.Context, req *v1.GetHistoryRequest) (*v1.GetHistoryResponse, error) {
 	response, err := c.getHistory.CallUnary(ctx, connect.NewRequest(req))
+	if response != nil {
+		return response.Msg, err
+	}
+	return nil, err
+}
+
+// SignalWorkflow calls stepwell.v1.StepwellService.SignalWorkflow.
+func (c *stepwellServiceClient) SignalWorkflow(ctx context.Context, req *v1.SignalWorkflowRequest) (*v1.SignalWorkflowResponse, error) {
+	response, err := c.signalWorkflow.CallUnary(ctx, connect.NewRequest(req))
+	if response != nil {
+		return response.Msg, err
+	}
+	return nil, err
+}
+
+// CancelWorkflow calls stepwell.v1.StepwellService.CancelWorkflow.
+func (c *stepwellServiceClient) CancelWorkflow(ctx context.Context, req *v1.CancelWorkflowRequest) (*v1.CancelWorkflowResponse, error) {
+	response, err := c.cancelWorkflow.CallUnary(ctx, connect.NewRequest(req))
 	if response != nil {
 		return response.Msg, err
 	}
@@ -282,6 +322,8 @@ type StepwellServiceHandler interface {
 	GetRun(context.Context, *v1.GetRunRequest) (*v1.GetRunResponse, error)
 	ListRuns(context.Context, *v1.ListRunsRequest) (*v1.ListRunsResponse, error)
 	GetHistory(context.Context, *v1.GetHistoryRequest) (*v1.GetHistoryResponse, error)
+	SignalWorkflow(context.Context, *v1.SignalWorkflowRequest) (*v1.SignalWorkflowResponse, error)
+	CancelWorkflow(context.Context, *v1.CancelWorkflowRequest) (*v1.CancelWorkflowResponse, error)
 	PollWorkflowTask(context.Context, *v1.PollWorkflowTaskRequest) (*v1.PollWorkflowTaskResponse, error)
 	CompleteWorkflowTask(context.Context, *v1.CompleteWorkflowTaskRequest) (*v1.CompleteWorkflowTaskResponse, error)
 	FailWorkflowTask(context.Context, *v1.FailWorkflowTaskRequest) (*v1.FailWorkflowTaskResponse, error)
@@ -320,6 +362,18 @@ func NewStepwellServiceHandler(svc StepwellServiceHandler, opts ...connect.Handl
 		StepwellServiceGetHistoryProcedure,
 		svc.GetHistory,
 		connect.WithSchema(stepwellServiceMethods.ByName("GetHistory")),
+		connect.WithHandlerOptions(opts...),
+	)
+	stepwellServiceSignalWorkflowHandler := connect.NewUnaryHandlerSimple(
+		StepwellServiceSignalWorkflowProcedure,
+		svc.SignalWorkflow,
+		connect.WithSchema(stepwellServiceMethods.ByName("SignalWorkflow")),
+		connect.WithHandlerOptions(opts...),
+	)
+	stepwellServiceCancelWorkflowHandler := connect.NewUnaryHandlerSimple(
+		StepwellServiceCancelWorkflowProcedure,
+		svc.CancelWorkflow,
+		connect.WithSchema(stepwellServiceMethods.ByName("CancelWorkflow")),
 		connect.WithHandlerOptions(opts...),
 	)
 	stepwellServicePollWorkflowTaskHandler := connect.NewUnaryHandlerSimple(
@@ -374,6 +428,10 @@ func NewStepwellServiceHandler(svc StepwellServiceHandler, opts ...connect.Handl
 			stepwellServiceListRunsHandler.ServeHTTP(w, r)
 		case StepwellServiceGetHistoryProcedure:
 			stepwellServiceGetHistoryHandler.ServeHTTP(w, r)
+		case StepwellServiceSignalWorkflowProcedure:
+			stepwellServiceSignalWorkflowHandler.ServeHTTP(w, r)
+		case StepwellServiceCancelWorkflowProcedure:
+			stepwellServiceCancelWorkflowHandler.ServeHTTP(w, r)
 		case StepwellServicePollWorkflowTaskProcedure:
 			stepwellServicePollWorkflowTaskHandler.ServeHTTP(w, r)
 		case StepwellServiceCompleteWorkflowTaskProcedure:
@@ -411,6 +469,14 @@ func (UnimplementedStepwellServiceHandler) ListRuns(context.Context, *v1.ListRun
 
 func (UnimplementedStepwellServiceHandler) GetHistory(context.Context, *v1.GetHistoryRequest) (*v1.GetHistoryResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("stepwell.v1.StepwellService.GetHistory is not implemented"))
+}
+
+func (UnimplementedStepwellServiceHandler) SignalWorkflow(context.Context, *v1.SignalWorkflowRequest) (*v1.SignalWorkflowResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("stepwell.v1.StepwellService.SignalWorkflow is not implemented"))
+}
+
+func (UnimplementedStepwellServiceHandler) CancelWorkflow(context.Context, *v1.CancelWorkflowRequest) (*v1.CancelWorkflowResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("stepwell.v1.StepwellService.CancelWorkflow is not implemented"))
 }
 
 func (UnimplementedStepwellServiceHandler) PollWorkflowTask(context.Context, *v1.PollWorkflowTaskRequest) (*v1.PollWorkflowTaskResponse, error) {

@@ -1372,6 +1372,191 @@ func (x *GetHistoryResponse) GetEvents() []*Event {
 	return nil
 }
 
+type SignalWorkflowRequest struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	WorkflowId string                 `protobuf:"bytes,1,opt,name=workflow_id,json=workflowId,proto3" json:"workflow_id,omitempty"`
+	Name       string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// Sending the same signal ID again changes nothing.
+	SignalId      string `protobuf:"bytes,3,opt,name=signal_id,json=signalId,proto3" json:"signal_id,omitempty"`
+	Payload       string `protobuf:"bytes,4,opt,name=payload,proto3" json:"payload,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SignalWorkflowRequest) Reset() {
+	*x = SignalWorkflowRequest{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SignalWorkflowRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SignalWorkflowRequest) ProtoMessage() {}
+
+func (x *SignalWorkflowRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SignalWorkflowRequest.ProtoReflect.Descriptor instead.
+func (*SignalWorkflowRequest) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *SignalWorkflowRequest) GetWorkflowId() string {
+	if x != nil {
+		return x.WorkflowId
+	}
+	return ""
+}
+
+func (x *SignalWorkflowRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *SignalWorkflowRequest) GetSignalId() string {
+	if x != nil {
+		return x.SignalId
+	}
+	return ""
+}
+
+func (x *SignalWorkflowRequest) GetPayload() string {
+	if x != nil {
+		return x.Payload
+	}
+	return ""
+}
+
+type SignalWorkflowResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SignalWorkflowResponse) Reset() {
+	*x = SignalWorkflowResponse{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SignalWorkflowResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SignalWorkflowResponse) ProtoMessage() {}
+
+func (x *SignalWorkflowResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SignalWorkflowResponse.ProtoReflect.Descriptor instead.
+func (*SignalWorkflowResponse) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{22}
+}
+
+type CancelWorkflowRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	WorkflowId    string                 `protobuf:"bytes,1,opt,name=workflow_id,json=workflowId,proto3" json:"workflow_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CancelWorkflowRequest) Reset() {
+	*x = CancelWorkflowRequest{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CancelWorkflowRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CancelWorkflowRequest) ProtoMessage() {}
+
+func (x *CancelWorkflowRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CancelWorkflowRequest.ProtoReflect.Descriptor instead.
+func (*CancelWorkflowRequest) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *CancelWorkflowRequest) GetWorkflowId() string {
+	if x != nil {
+		return x.WorkflowId
+	}
+	return ""
+}
+
+type CancelWorkflowResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CancelWorkflowResponse) Reset() {
+	*x = CancelWorkflowResponse{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CancelWorkflowResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CancelWorkflowResponse) ProtoMessage() {}
+
+func (x *CancelWorkflowResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CancelWorkflowResponse.ProtoReflect.Descriptor instead.
+func (*CancelWorkflowResponse) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{24}
+}
+
 type PollWorkflowTaskRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Queue         string                 `protobuf:"bytes,1,opt,name=queue,proto3" json:"queue,omitempty"`
@@ -1383,7 +1568,7 @@ type PollWorkflowTaskRequest struct {
 
 func (x *PollWorkflowTaskRequest) Reset() {
 	*x = PollWorkflowTaskRequest{}
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[21]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1395,7 +1580,7 @@ func (x *PollWorkflowTaskRequest) String() string {
 func (*PollWorkflowTaskRequest) ProtoMessage() {}
 
 func (x *PollWorkflowTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[21]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1408,7 +1593,7 @@ func (x *PollWorkflowTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PollWorkflowTaskRequest.ProtoReflect.Descriptor instead.
 func (*PollWorkflowTaskRequest) Descriptor() ([]byte, []int) {
-	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{21}
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *PollWorkflowTaskRequest) GetQueue() string {
@@ -1441,7 +1626,7 @@ type PollWorkflowTaskResponse struct {
 
 func (x *PollWorkflowTaskResponse) Reset() {
 	*x = PollWorkflowTaskResponse{}
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[22]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1453,7 +1638,7 @@ func (x *PollWorkflowTaskResponse) String() string {
 func (*PollWorkflowTaskResponse) ProtoMessage() {}
 
 func (x *PollWorkflowTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[22]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1466,7 +1651,7 @@ func (x *PollWorkflowTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PollWorkflowTaskResponse.ProtoReflect.Descriptor instead.
 func (*PollWorkflowTaskResponse) Descriptor() ([]byte, []int) {
-	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{22}
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *PollWorkflowTaskResponse) GetTasks() []*WorkflowTask {
@@ -1490,7 +1675,7 @@ type CompleteWorkflowTaskRequest struct {
 
 func (x *CompleteWorkflowTaskRequest) Reset() {
 	*x = CompleteWorkflowTaskRequest{}
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[23]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1502,7 +1687,7 @@ func (x *CompleteWorkflowTaskRequest) String() string {
 func (*CompleteWorkflowTaskRequest) ProtoMessage() {}
 
 func (x *CompleteWorkflowTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[23]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1515,7 +1700,7 @@ func (x *CompleteWorkflowTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompleteWorkflowTaskRequest.ProtoReflect.Descriptor instead.
 func (*CompleteWorkflowTaskRequest) Descriptor() ([]byte, []int) {
-	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{23}
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *CompleteWorkflowTaskRequest) GetRunId() string {
@@ -1570,7 +1755,7 @@ type CompleteWorkflowTaskResponse struct {
 
 func (x *CompleteWorkflowTaskResponse) Reset() {
 	*x = CompleteWorkflowTaskResponse{}
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[24]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1582,7 +1767,7 @@ func (x *CompleteWorkflowTaskResponse) String() string {
 func (*CompleteWorkflowTaskResponse) ProtoMessage() {}
 
 func (x *CompleteWorkflowTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[24]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1595,7 +1780,7 @@ func (x *CompleteWorkflowTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompleteWorkflowTaskResponse.ProtoReflect.Descriptor instead.
 func (*CompleteWorkflowTaskResponse) Descriptor() ([]byte, []int) {
-	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{24}
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *CompleteWorkflowTaskResponse) GetAccepted() bool {
@@ -1618,7 +1803,7 @@ type FailWorkflowTaskRequest struct {
 
 func (x *FailWorkflowTaskRequest) Reset() {
 	*x = FailWorkflowTaskRequest{}
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[25]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1630,7 +1815,7 @@ func (x *FailWorkflowTaskRequest) String() string {
 func (*FailWorkflowTaskRequest) ProtoMessage() {}
 
 func (x *FailWorkflowTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[25]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1643,7 +1828,7 @@ func (x *FailWorkflowTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FailWorkflowTaskRequest.ProtoReflect.Descriptor instead.
 func (*FailWorkflowTaskRequest) Descriptor() ([]byte, []int) {
-	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{25}
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *FailWorkflowTaskRequest) GetRunId() string {
@@ -1689,7 +1874,7 @@ type FailWorkflowTaskResponse struct {
 
 func (x *FailWorkflowTaskResponse) Reset() {
 	*x = FailWorkflowTaskResponse{}
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[26]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1701,7 +1886,7 @@ func (x *FailWorkflowTaskResponse) String() string {
 func (*FailWorkflowTaskResponse) ProtoMessage() {}
 
 func (x *FailWorkflowTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[26]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1714,7 +1899,7 @@ func (x *FailWorkflowTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FailWorkflowTaskResponse.ProtoReflect.Descriptor instead.
 func (*FailWorkflowTaskResponse) Descriptor() ([]byte, []int) {
-	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{26}
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{30}
 }
 
 type PollStepTaskRequest struct {
@@ -1728,7 +1913,7 @@ type PollStepTaskRequest struct {
 
 func (x *PollStepTaskRequest) Reset() {
 	*x = PollStepTaskRequest{}
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[27]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1740,7 +1925,7 @@ func (x *PollStepTaskRequest) String() string {
 func (*PollStepTaskRequest) ProtoMessage() {}
 
 func (x *PollStepTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[27]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1753,7 +1938,7 @@ func (x *PollStepTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PollStepTaskRequest.ProtoReflect.Descriptor instead.
 func (*PollStepTaskRequest) Descriptor() ([]byte, []int) {
-	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{27}
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *PollStepTaskRequest) GetQueue() string {
@@ -1786,7 +1971,7 @@ type PollStepTaskResponse struct {
 
 func (x *PollStepTaskResponse) Reset() {
 	*x = PollStepTaskResponse{}
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[28]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1798,7 +1983,7 @@ func (x *PollStepTaskResponse) String() string {
 func (*PollStepTaskResponse) ProtoMessage() {}
 
 func (x *PollStepTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[28]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1811,7 +1996,7 @@ func (x *PollStepTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PollStepTaskResponse.ProtoReflect.Descriptor instead.
 func (*PollStepTaskResponse) Descriptor() ([]byte, []int) {
-	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{28}
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *PollStepTaskResponse) GetTasks() []*StepTask {
@@ -1831,7 +2016,7 @@ type CompleteStepRequest struct {
 
 func (x *CompleteStepRequest) Reset() {
 	*x = CompleteStepRequest{}
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[29]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1843,7 +2028,7 @@ func (x *CompleteStepRequest) String() string {
 func (*CompleteStepRequest) ProtoMessage() {}
 
 func (x *CompleteStepRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[29]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1856,7 +2041,7 @@ func (x *CompleteStepRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompleteStepRequest.ProtoReflect.Descriptor instead.
 func (*CompleteStepRequest) Descriptor() ([]byte, []int) {
-	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{29}
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *CompleteStepRequest) GetClaim() *StepClaim {
@@ -1881,7 +2066,7 @@ type CompleteStepResponse struct {
 
 func (x *CompleteStepResponse) Reset() {
 	*x = CompleteStepResponse{}
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[30]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1893,7 +2078,7 @@ func (x *CompleteStepResponse) String() string {
 func (*CompleteStepResponse) ProtoMessage() {}
 
 func (x *CompleteStepResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[30]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1906,7 +2091,7 @@ func (x *CompleteStepResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompleteStepResponse.ProtoReflect.Descriptor instead.
 func (*CompleteStepResponse) Descriptor() ([]byte, []int) {
-	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{30}
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{34}
 }
 
 type FailStepRequest struct {
@@ -1919,7 +2104,7 @@ type FailStepRequest struct {
 
 func (x *FailStepRequest) Reset() {
 	*x = FailStepRequest{}
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[31]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1931,7 +2116,7 @@ func (x *FailStepRequest) String() string {
 func (*FailStepRequest) ProtoMessage() {}
 
 func (x *FailStepRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[31]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1944,7 +2129,7 @@ func (x *FailStepRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FailStepRequest.ProtoReflect.Descriptor instead.
 func (*FailStepRequest) Descriptor() ([]byte, []int) {
-	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{31}
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *FailStepRequest) GetClaim() *StepClaim {
@@ -1969,7 +2154,7 @@ type FailStepResponse struct {
 
 func (x *FailStepResponse) Reset() {
 	*x = FailStepResponse{}
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[32]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1981,7 +2166,7 @@ func (x *FailStepResponse) String() string {
 func (*FailStepResponse) ProtoMessage() {}
 
 func (x *FailStepResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[32]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1994,7 +2179,7 @@ func (x *FailStepResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FailStepResponse.ProtoReflect.Descriptor instead.
 func (*FailStepResponse) Descriptor() ([]byte, []int) {
-	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{32}
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{36}
 }
 
 type HeartbeatStepRequest struct {
@@ -2006,7 +2191,7 @@ type HeartbeatStepRequest struct {
 
 func (x *HeartbeatStepRequest) Reset() {
 	*x = HeartbeatStepRequest{}
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[33]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2018,7 +2203,7 @@ func (x *HeartbeatStepRequest) String() string {
 func (*HeartbeatStepRequest) ProtoMessage() {}
 
 func (x *HeartbeatStepRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[33]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2031,7 +2216,7 @@ func (x *HeartbeatStepRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HeartbeatStepRequest.ProtoReflect.Descriptor instead.
 func (*HeartbeatStepRequest) Descriptor() ([]byte, []int) {
-	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{33}
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *HeartbeatStepRequest) GetClaim() *StepClaim {
@@ -2049,7 +2234,7 @@ type HeartbeatStepResponse struct {
 
 func (x *HeartbeatStepResponse) Reset() {
 	*x = HeartbeatStepResponse{}
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[34]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2061,7 +2246,7 @@ func (x *HeartbeatStepResponse) String() string {
 func (*HeartbeatStepResponse) ProtoMessage() {}
 
 func (x *HeartbeatStepResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_stepwell_v1_stepwell_proto_msgTypes[34]
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2074,7 +2259,7 @@ func (x *HeartbeatStepResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HeartbeatStepResponse.ProtoReflect.Descriptor instead.
 func (*HeartbeatStepResponse) Descriptor() ([]byte, []int) {
-	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{34}
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{38}
 }
 
 var File_stepwell_v1_stepwell_proto protoreflect.FileDescriptor
@@ -2189,7 +2374,18 @@ const file_stepwell_v1_stepwell_proto_rawDesc = "" +
 	"\vworkflow_id\x18\x01 \x01(\tR\n" +
 	"workflowId\"@\n" +
 	"\x12GetHistoryResponse\x12*\n" +
-	"\x06events\x18\x01 \x03(\v2\x12.stepwell.v1.EventR\x06events\"i\n" +
+	"\x06events\x18\x01 \x03(\v2\x12.stepwell.v1.EventR\x06events\"\x83\x01\n" +
+	"\x15SignalWorkflowRequest\x12\x1f\n" +
+	"\vworkflow_id\x18\x01 \x01(\tR\n" +
+	"workflowId\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1b\n" +
+	"\tsignal_id\x18\x03 \x01(\tR\bsignalId\x12\x18\n" +
+	"\apayload\x18\x04 \x01(\tR\apayload\"\x18\n" +
+	"\x16SignalWorkflowResponse\"8\n" +
+	"\x15CancelWorkflowRequest\x12\x1f\n" +
+	"\vworkflow_id\x18\x01 \x01(\tR\n" +
+	"workflowId\"\x18\n" +
+	"\x16CancelWorkflowResponse\"i\n" +
 	"\x17PollWorkflowTaskRequest\x12\x14\n" +
 	"\x05queue\x18\x01 \x01(\tR\x05queue\x12\x1b\n" +
 	"\tworker_id\x18\x02 \x01(\tR\bworkerId\x12\x1b\n" +
@@ -2228,13 +2424,15 @@ const file_stepwell_v1_stepwell_proto_rawDesc = "" +
 	"\x10FailStepResponse\"D\n" +
 	"\x14HeartbeatStepRequest\x12,\n" +
 	"\x05claim\x18\x01 \x01(\v2\x16.stepwell.v1.StepClaimR\x05claim\"\x17\n" +
-	"\x15HeartbeatStepResponse2\xbe\a\n" +
+	"\x15HeartbeatStepResponse2\xf4\b\n" +
 	"\x0fStepwellService\x12V\n" +
 	"\rStartWorkflow\x12!.stepwell.v1.StartWorkflowRequest\x1a\".stepwell.v1.StartWorkflowResponse\x12A\n" +
 	"\x06GetRun\x12\x1a.stepwell.v1.GetRunRequest\x1a\x1b.stepwell.v1.GetRunResponse\x12G\n" +
 	"\bListRuns\x12\x1c.stepwell.v1.ListRunsRequest\x1a\x1d.stepwell.v1.ListRunsResponse\x12M\n" +
 	"\n" +
-	"GetHistory\x12\x1e.stepwell.v1.GetHistoryRequest\x1a\x1f.stepwell.v1.GetHistoryResponse\x12_\n" +
+	"GetHistory\x12\x1e.stepwell.v1.GetHistoryRequest\x1a\x1f.stepwell.v1.GetHistoryResponse\x12Y\n" +
+	"\x0eSignalWorkflow\x12\".stepwell.v1.SignalWorkflowRequest\x1a#.stepwell.v1.SignalWorkflowResponse\x12Y\n" +
+	"\x0eCancelWorkflow\x12\".stepwell.v1.CancelWorkflowRequest\x1a#.stepwell.v1.CancelWorkflowResponse\x12_\n" +
 	"\x10PollWorkflowTask\x12$.stepwell.v1.PollWorkflowTaskRequest\x1a%.stepwell.v1.PollWorkflowTaskResponse\x12k\n" +
 	"\x14CompleteWorkflowTask\x12(.stepwell.v1.CompleteWorkflowTaskRequest\x1a).stepwell.v1.CompleteWorkflowTaskResponse\x12_\n" +
 	"\x10FailWorkflowTask\x12$.stepwell.v1.FailWorkflowTaskRequest\x1a%.stepwell.v1.FailWorkflowTaskResponse\x12S\n" +
@@ -2255,7 +2453,7 @@ func file_stepwell_v1_stepwell_proto_rawDescGZIP() []byte {
 	return file_stepwell_v1_stepwell_proto_rawDescData
 }
 
-var file_stepwell_v1_stepwell_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
+var file_stepwell_v1_stepwell_proto_msgTypes = make([]protoimpl.MessageInfo, 39)
 var file_stepwell_v1_stepwell_proto_goTypes = []any{
 	(*Event)(nil),                        // 0: stepwell.v1.Event
 	(*Error)(nil),                        // 1: stepwell.v1.Error
@@ -2278,41 +2476,45 @@ var file_stepwell_v1_stepwell_proto_goTypes = []any{
 	(*ListRunsResponse)(nil),             // 18: stepwell.v1.ListRunsResponse
 	(*GetHistoryRequest)(nil),            // 19: stepwell.v1.GetHistoryRequest
 	(*GetHistoryResponse)(nil),           // 20: stepwell.v1.GetHistoryResponse
-	(*PollWorkflowTaskRequest)(nil),      // 21: stepwell.v1.PollWorkflowTaskRequest
-	(*PollWorkflowTaskResponse)(nil),     // 22: stepwell.v1.PollWorkflowTaskResponse
-	(*CompleteWorkflowTaskRequest)(nil),  // 23: stepwell.v1.CompleteWorkflowTaskRequest
-	(*CompleteWorkflowTaskResponse)(nil), // 24: stepwell.v1.CompleteWorkflowTaskResponse
-	(*FailWorkflowTaskRequest)(nil),      // 25: stepwell.v1.FailWorkflowTaskRequest
-	(*FailWorkflowTaskResponse)(nil),     // 26: stepwell.v1.FailWorkflowTaskResponse
-	(*PollStepTaskRequest)(nil),          // 27: stepwell.v1.PollStepTaskRequest
-	(*PollStepTaskResponse)(nil),         // 28: stepwell.v1.PollStepTaskResponse
-	(*CompleteStepRequest)(nil),          // 29: stepwell.v1.CompleteStepRequest
-	(*CompleteStepResponse)(nil),         // 30: stepwell.v1.CompleteStepResponse
-	(*FailStepRequest)(nil),              // 31: stepwell.v1.FailStepRequest
-	(*FailStepResponse)(nil),             // 32: stepwell.v1.FailStepResponse
-	(*HeartbeatStepRequest)(nil),         // 33: stepwell.v1.HeartbeatStepRequest
-	(*HeartbeatStepResponse)(nil),        // 34: stepwell.v1.HeartbeatStepResponse
-	(*timestamppb.Timestamp)(nil),        // 35: google.protobuf.Timestamp
-	(*durationpb.Duration)(nil),          // 36: google.protobuf.Duration
+	(*SignalWorkflowRequest)(nil),        // 21: stepwell.v1.SignalWorkflowRequest
+	(*SignalWorkflowResponse)(nil),       // 22: stepwell.v1.SignalWorkflowResponse
+	(*CancelWorkflowRequest)(nil),        // 23: stepwell.v1.CancelWorkflowRequest
+	(*CancelWorkflowResponse)(nil),       // 24: stepwell.v1.CancelWorkflowResponse
+	(*PollWorkflowTaskRequest)(nil),      // 25: stepwell.v1.PollWorkflowTaskRequest
+	(*PollWorkflowTaskResponse)(nil),     // 26: stepwell.v1.PollWorkflowTaskResponse
+	(*CompleteWorkflowTaskRequest)(nil),  // 27: stepwell.v1.CompleteWorkflowTaskRequest
+	(*CompleteWorkflowTaskResponse)(nil), // 28: stepwell.v1.CompleteWorkflowTaskResponse
+	(*FailWorkflowTaskRequest)(nil),      // 29: stepwell.v1.FailWorkflowTaskRequest
+	(*FailWorkflowTaskResponse)(nil),     // 30: stepwell.v1.FailWorkflowTaskResponse
+	(*PollStepTaskRequest)(nil),          // 31: stepwell.v1.PollStepTaskRequest
+	(*PollStepTaskResponse)(nil),         // 32: stepwell.v1.PollStepTaskResponse
+	(*CompleteStepRequest)(nil),          // 33: stepwell.v1.CompleteStepRequest
+	(*CompleteStepResponse)(nil),         // 34: stepwell.v1.CompleteStepResponse
+	(*FailStepRequest)(nil),              // 35: stepwell.v1.FailStepRequest
+	(*FailStepResponse)(nil),             // 36: stepwell.v1.FailStepResponse
+	(*HeartbeatStepRequest)(nil),         // 37: stepwell.v1.HeartbeatStepRequest
+	(*HeartbeatStepResponse)(nil),        // 38: stepwell.v1.HeartbeatStepResponse
+	(*timestamppb.Timestamp)(nil),        // 39: google.protobuf.Timestamp
+	(*durationpb.Duration)(nil),          // 40: google.protobuf.Duration
 }
 var file_stepwell_v1_stepwell_proto_depIdxs = []int32{
-	35, // 0: stepwell.v1.Event.created_at:type_name -> google.protobuf.Timestamp
-	36, // 1: stepwell.v1.RetryPolicy.initial:type_name -> google.protobuf.Duration
-	36, // 2: stepwell.v1.RetryPolicy.max:type_name -> google.protobuf.Duration
+	39, // 0: stepwell.v1.Event.created_at:type_name -> google.protobuf.Timestamp
+	40, // 1: stepwell.v1.RetryPolicy.initial:type_name -> google.protobuf.Duration
+	40, // 2: stepwell.v1.RetryPolicy.max:type_name -> google.protobuf.Duration
 	2,  // 3: stepwell.v1.ScheduleStep.retry:type_name -> stepwell.v1.RetryPolicy
-	36, // 4: stepwell.v1.ScheduleStep.start_to_close:type_name -> google.protobuf.Duration
-	36, // 5: stepwell.v1.StartTimer.duration:type_name -> google.protobuf.Duration
-	36, // 6: stepwell.v1.WaitSignal.limit:type_name -> google.protobuf.Duration
+	40, // 4: stepwell.v1.ScheduleStep.start_to_close:type_name -> google.protobuf.Duration
+	40, // 5: stepwell.v1.StartTimer.duration:type_name -> google.protobuf.Duration
+	40, // 6: stepwell.v1.WaitSignal.limit:type_name -> google.protobuf.Duration
 	3,  // 7: stepwell.v1.Command.schedule_step:type_name -> stepwell.v1.ScheduleStep
 	4,  // 8: stepwell.v1.Command.start_timer:type_name -> stepwell.v1.StartTimer
 	5,  // 9: stepwell.v1.Command.wait_signal:type_name -> stepwell.v1.WaitSignal
 	1,  // 10: stepwell.v1.CloseRun.error:type_name -> stepwell.v1.Error
-	35, // 11: stepwell.v1.Run.created_at:type_name -> google.protobuf.Timestamp
-	35, // 12: stepwell.v1.Run.closed_at:type_name -> google.protobuf.Timestamp
-	35, // 13: stepwell.v1.PendingStep.available_at:type_name -> google.protobuf.Timestamp
+	39, // 11: stepwell.v1.Run.created_at:type_name -> google.protobuf.Timestamp
+	39, // 12: stepwell.v1.Run.closed_at:type_name -> google.protobuf.Timestamp
+	39, // 13: stepwell.v1.PendingStep.available_at:type_name -> google.protobuf.Timestamp
 	0,  // 14: stepwell.v1.WorkflowTask.events:type_name -> stepwell.v1.Event
-	36, // 15: stepwell.v1.StepTask.start_to_close:type_name -> google.protobuf.Duration
-	36, // 16: stepwell.v1.StepTask.lease:type_name -> google.protobuf.Duration
+	40, // 15: stepwell.v1.StepTask.start_to_close:type_name -> google.protobuf.Duration
+	40, // 16: stepwell.v1.StepTask.lease:type_name -> google.protobuf.Duration
 	8,  // 17: stepwell.v1.StartWorkflowResponse.run:type_name -> stepwell.v1.Run
 	8,  // 18: stepwell.v1.GetRunResponse.run:type_name -> stepwell.v1.Run
 	9,  // 19: stepwell.v1.GetRunResponse.pending_steps:type_name -> stepwell.v1.PendingStep
@@ -2331,26 +2533,30 @@ var file_stepwell_v1_stepwell_proto_depIdxs = []int32{
 	15, // 32: stepwell.v1.StepwellService.GetRun:input_type -> stepwell.v1.GetRunRequest
 	17, // 33: stepwell.v1.StepwellService.ListRuns:input_type -> stepwell.v1.ListRunsRequest
 	19, // 34: stepwell.v1.StepwellService.GetHistory:input_type -> stepwell.v1.GetHistoryRequest
-	21, // 35: stepwell.v1.StepwellService.PollWorkflowTask:input_type -> stepwell.v1.PollWorkflowTaskRequest
-	23, // 36: stepwell.v1.StepwellService.CompleteWorkflowTask:input_type -> stepwell.v1.CompleteWorkflowTaskRequest
-	25, // 37: stepwell.v1.StepwellService.FailWorkflowTask:input_type -> stepwell.v1.FailWorkflowTaskRequest
-	27, // 38: stepwell.v1.StepwellService.PollStepTask:input_type -> stepwell.v1.PollStepTaskRequest
-	29, // 39: stepwell.v1.StepwellService.CompleteStep:input_type -> stepwell.v1.CompleteStepRequest
-	31, // 40: stepwell.v1.StepwellService.FailStep:input_type -> stepwell.v1.FailStepRequest
-	33, // 41: stepwell.v1.StepwellService.HeartbeatStep:input_type -> stepwell.v1.HeartbeatStepRequest
-	14, // 42: stepwell.v1.StepwellService.StartWorkflow:output_type -> stepwell.v1.StartWorkflowResponse
-	16, // 43: stepwell.v1.StepwellService.GetRun:output_type -> stepwell.v1.GetRunResponse
-	18, // 44: stepwell.v1.StepwellService.ListRuns:output_type -> stepwell.v1.ListRunsResponse
-	20, // 45: stepwell.v1.StepwellService.GetHistory:output_type -> stepwell.v1.GetHistoryResponse
-	22, // 46: stepwell.v1.StepwellService.PollWorkflowTask:output_type -> stepwell.v1.PollWorkflowTaskResponse
-	24, // 47: stepwell.v1.StepwellService.CompleteWorkflowTask:output_type -> stepwell.v1.CompleteWorkflowTaskResponse
-	26, // 48: stepwell.v1.StepwellService.FailWorkflowTask:output_type -> stepwell.v1.FailWorkflowTaskResponse
-	28, // 49: stepwell.v1.StepwellService.PollStepTask:output_type -> stepwell.v1.PollStepTaskResponse
-	30, // 50: stepwell.v1.StepwellService.CompleteStep:output_type -> stepwell.v1.CompleteStepResponse
-	32, // 51: stepwell.v1.StepwellService.FailStep:output_type -> stepwell.v1.FailStepResponse
-	34, // 52: stepwell.v1.StepwellService.HeartbeatStep:output_type -> stepwell.v1.HeartbeatStepResponse
-	42, // [42:53] is the sub-list for method output_type
-	31, // [31:42] is the sub-list for method input_type
+	21, // 35: stepwell.v1.StepwellService.SignalWorkflow:input_type -> stepwell.v1.SignalWorkflowRequest
+	23, // 36: stepwell.v1.StepwellService.CancelWorkflow:input_type -> stepwell.v1.CancelWorkflowRequest
+	25, // 37: stepwell.v1.StepwellService.PollWorkflowTask:input_type -> stepwell.v1.PollWorkflowTaskRequest
+	27, // 38: stepwell.v1.StepwellService.CompleteWorkflowTask:input_type -> stepwell.v1.CompleteWorkflowTaskRequest
+	29, // 39: stepwell.v1.StepwellService.FailWorkflowTask:input_type -> stepwell.v1.FailWorkflowTaskRequest
+	31, // 40: stepwell.v1.StepwellService.PollStepTask:input_type -> stepwell.v1.PollStepTaskRequest
+	33, // 41: stepwell.v1.StepwellService.CompleteStep:input_type -> stepwell.v1.CompleteStepRequest
+	35, // 42: stepwell.v1.StepwellService.FailStep:input_type -> stepwell.v1.FailStepRequest
+	37, // 43: stepwell.v1.StepwellService.HeartbeatStep:input_type -> stepwell.v1.HeartbeatStepRequest
+	14, // 44: stepwell.v1.StepwellService.StartWorkflow:output_type -> stepwell.v1.StartWorkflowResponse
+	16, // 45: stepwell.v1.StepwellService.GetRun:output_type -> stepwell.v1.GetRunResponse
+	18, // 46: stepwell.v1.StepwellService.ListRuns:output_type -> stepwell.v1.ListRunsResponse
+	20, // 47: stepwell.v1.StepwellService.GetHistory:output_type -> stepwell.v1.GetHistoryResponse
+	22, // 48: stepwell.v1.StepwellService.SignalWorkflow:output_type -> stepwell.v1.SignalWorkflowResponse
+	24, // 49: stepwell.v1.StepwellService.CancelWorkflow:output_type -> stepwell.v1.CancelWorkflowResponse
+	26, // 50: stepwell.v1.StepwellService.PollWorkflowTask:output_type -> stepwell.v1.PollWorkflowTaskResponse
+	28, // 51: stepwell.v1.StepwellService.CompleteWorkflowTask:output_type -> stepwell.v1.CompleteWorkflowTaskResponse
+	30, // 52: stepwell.v1.StepwellService.FailWorkflowTask:output_type -> stepwell.v1.FailWorkflowTaskResponse
+	32, // 53: stepwell.v1.StepwellService.PollStepTask:output_type -> stepwell.v1.PollStepTaskResponse
+	34, // 54: stepwell.v1.StepwellService.CompleteStep:output_type -> stepwell.v1.CompleteStepResponse
+	36, // 55: stepwell.v1.StepwellService.FailStep:output_type -> stepwell.v1.FailStepResponse
+	38, // 56: stepwell.v1.StepwellService.HeartbeatStep:output_type -> stepwell.v1.HeartbeatStepResponse
+	44, // [44:57] is the sub-list for method output_type
+	31, // [31:44] is the sub-list for method input_type
 	31, // [31:31] is the sub-list for extension type_name
 	31, // [31:31] is the sub-list for extension extendee
 	0,  // [0:31] is the sub-list for field type_name
@@ -2372,7 +2578,7 @@ func file_stepwell_v1_stepwell_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_stepwell_v1_stepwell_proto_rawDesc), len(file_stepwell_v1_stepwell_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   35,
+			NumMessages:   39,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

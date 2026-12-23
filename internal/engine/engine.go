@@ -55,6 +55,8 @@ type change struct {
 	*store.Queries
 	run    store.Run
 	events store.AppendEventsParams
+	// tasks run after the events are saved, so that a timer's delay starts after its event.
+	tasks []func() error
 }
 
 func (c *change) add(typ string, commandID int64, dedupeKey string, payload any) error {
@@ -92,13 +94,25 @@ func (e *Engine) withRun(ctx context.Context, lock func(*store.Queries) (store.R
 		if err := c.AppendEvents(ctx, c.events); err != nil {
 			return err
 		}
-		return c.SetLastSeq(ctx, store.SetLastSeqParams{ID: c.run.ID, LastSeq: c.run.LastSeq})
+		if err := c.SetLastSeq(ctx, store.SetLastSeqParams{ID: c.run.ID, LastSeq: c.run.LastSeq}); err != nil {
+			return err
+		}
+		for _, save := range c.tasks {
+			if err := save(); err != nil {
+				return err
+			}
+		}
+		return nil
 	})
 	return translate(err)
 }
 
 func byID(ctx context.Context, id pgtype.UUID) func(*store.Queries) (store.Run, error) {
 	return func(q *store.Queries) (store.Run, error) { return q.LockRun(ctx, id) }
+}
+
+func byWorkflowID(ctx context.Context, id string) func(*store.Queries) (store.Run, error) {
+	return func(q *store.Queries) (store.Run, error) { return q.LockRunByWorkflowID(ctx, id) }
 }
 
 func translate(err error) error {

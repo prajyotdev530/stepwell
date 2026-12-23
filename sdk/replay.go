@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"reflect"
 	"runtime/debug"
 	"time"
 
@@ -60,6 +61,8 @@ type replay struct {
 	stopped    bool
 	mismatch   error
 	commands   []*pb.Command
+	// strict also compares step inputs. Workers don't, so that a deploy may change them.
+	strict bool
 }
 
 // decision is what one replay of a workflow function produced.
@@ -72,12 +75,19 @@ type decision struct {
 }
 
 func runReplay(runID string, fn workflowFunc, events []*pb.Event) decision {
-	r := &replay{
+	return newReplay(runID).run(fn, events)
+}
+
+func newReplay(runID string) *replay {
+	return &replay{
 		runID:    runID,
 		times:    map[int64]time.Time{},
 		saved:    map[int64]command{},
 		outcomes: map[int64]outcome{},
 	}
+}
+
+func (r *replay) run(fn workflowFunc, events []*pb.Event) decision {
 	input, err := r.load(events)
 	if err != nil {
 		return decision{failure: err}
@@ -195,10 +205,12 @@ func (r *replay) issue(c command, build func(*pb.Command)) int64 {
 	id := r.nextID
 	saved, ok := r.saved[id]
 	if !ok {
-		cmd := &pb.Command{CommandId: id}
-		build(cmd)
-		r.commands = append(r.commands, cmd)
+		r.commands = append(r.commands, built(id, build))
 		return id
+	}
+	if want := built(id, build).GetScheduleStep(); r.strict && want != nil && !sameJSON(saved.input, []byte(want.Input)) {
+		r.mismatch = fmt.Errorf("command %d (%s) had input %s in history, now %s", id, c.name, saved.input, want.Input)
+		r.stop()
 	}
 	if saved.typ != c.typ || saved.name != c.name {
 		r.mismatch = fmt.Errorf("command %d is %s %q in history, but the code asked for %s %q", id, saved.typ, saved.name, c.typ, c.name)
@@ -234,3 +246,41 @@ func (r *replay) nextSignal(name string) *signal {
 }
 
 func millis(d time.Duration) *durationpb.Duration { return durationpb.New(d.Round(time.Millisecond)) }
+
+func built(id int64, build func(*pb.Command)) *pb.Command {
+	c := &pb.Command{CommandId: id}
+	build(c)
+	return c
+}
+
+func sameJSON(a, b []byte) bool {
+	var x, y any
+	return json.Unmarshal(a, &x) == nil && json.Unmarshal(b, &y) == nil && reflect.DeepEqual(x, y)
+}
+
+// CheckReplay replays the full history of a closed run and reports any difference between
+// what the code decides now and what was saved.
+func CheckReplay[I, O any](fn func(Context, I) (O, error), runID string, events []*pb.Event) error {
+	r := newReplay(runID)
+	r.strict = true
+	d := r.run(wrapWorkflow(fn), events)
+	if err := errors.Join(d.mismatch, d.failure); err != nil {
+		return err
+	}
+	if len(d.commands) > 0 {
+		return fmt.Errorf("replay issued %d commands that history doesn't have", len(d.commands))
+	}
+	if d.close == nil {
+		return errors.New("replay did not finish")
+	}
+	last := events[len(events)-1]
+	status := map[string]string{history.WorkflowCompleted: "completed", history.WorkflowFailed: "failed", history.WorkflowCancelled: "cancelled"}[last.Type]
+	var saved history.Closed
+	if err := json.Unmarshal([]byte(last.Payload), &saved); err != nil {
+		return err
+	}
+	if status != d.close.Status || (status == "completed" && !sameJSON(saved.Result, []byte(d.close.Result))) {
+		return fmt.Errorf("history ends with %s %s, replay with %s %s", last.Type, saved.Result, d.close.Status, d.close.Result)
+	}
+	return nil
+}

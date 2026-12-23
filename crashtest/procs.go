@@ -20,6 +20,7 @@ type proc struct {
 	mu    sync.Mutex
 	cmd   *exec.Cmd
 	lives int
+	dead  bool
 	log   *os.File
 }
 
@@ -29,7 +30,11 @@ func (p *proc) id() string { return fmt.Sprintf("%s.%d", p.name, p.lives) }
 func (p *proc) start() error {
 	p.mu.Lock()
 	defer p.mu.Unlock()
+	if p.cmd != nil && !p.dead {
+		return nil
+	}
 	p.lives++
+	p.dead = false
 	p.cmd = exec.Command(p.path, "server") //nolint:gosec // our own binaries
 	p.cmd.Env = append(append(os.Environ(), p.env...), "CRASHTEST_WORKER="+p.id())
 	p.cmd.Stdout, p.cmd.Stderr = p.log, p.log
@@ -40,14 +45,20 @@ func (p *proc) start() error {
 func (p *proc) kill() string {
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	_ = p.cmd.Process.Kill()
-	_ = p.cmd.Wait()
+	if !p.dead {
+		_ = p.cmd.Process.Kill()
+		_ = p.cmd.Wait()
+		p.dead = true
+	}
 	return p.id()
 }
 
 func (p *proc) freeze(d time.Duration) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
+	if p.dead {
+		return
+	}
 	_ = p.cmd.Process.Signal(syscall.SIGSTOP)
 	time.Sleep(d)
 	_ = p.cmd.Process.Signal(syscall.SIGCONT)

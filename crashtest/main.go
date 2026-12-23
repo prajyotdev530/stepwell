@@ -4,23 +4,32 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
+	"io"
+	"log"
+	"maps"
 	"math/rand/v2"
+	"net/http/httptest"
 	"net/netip"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 
+	"connectrpc.com/connect"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/moby/moby/api/types/container"
 	"github.com/moby/moby/api/types/network"
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/wait"
 
+	"github.com/prajyotdev530/stepwell/examples/loan"
 	pb "github.com/prajyotdev530/stepwell/gen/stepwell/v1"
 	"github.com/prajyotdev530/stepwell/gen/stepwell/v1/stepwellv1connect"
 	sw "github.com/prajyotdev530/stepwell/sdk"
@@ -40,8 +49,10 @@ func main() {
 type options struct {
 	workflows, open, workers int
 	seed                     uint64
+	save                     string
 	stepLease, workflowLease time.Duration
 	freeze                   time.Duration
+	pause                    time.Duration // average time between faults
 	quiet                    time.Duration // how long nothing may happen before a run counts as stuck
 }
 
@@ -49,22 +60,31 @@ type harness struct {
 	options
 	pool    *pgxpool.Pool
 	client  stepwellv1connect.StepwellServiceClient
-	server  *proc
+	bank    *loan.Bank
+	servers []*proc
 	workers []*proc
+	links   []*link
+
+	dbMu sync.Mutex
+	db   testcontainers.Container
 
 	mu       sync.Mutex
 	faults   map[string]int
 	recovery []time.Duration
+
+	customers sync.WaitGroup
 }
 
 func run() error {
-	o := options{open: 300, workers: 10, stepLease: 30 * time.Second, workflowLease: 10 * time.Second, freeze: 45 * time.Second, quiet: 2 * time.Minute}
+	o := options{open: 300, workers: 10, stepLease: 30 * time.Second, workflowLease: 10 * time.Second, freeze: 45 * time.Second, pause: 3 * time.Second, quiet: 2 * time.Minute}
 	flag.IntVar(&o.workflows, "workflows", 10_000, "how many workflows to run")
 	flag.Uint64Var(&o.seed, "seed", 1, "seed for the faults")
+	flag.StringVar(&o.save, "report", "", "write the result to this file if every rule holds")
 	short := flag.Bool("short", false, "a smaller run with short leases, for CI")
 	flag.Parse()
 	if *short {
-		o.workflows, o.stepLease, o.workflowLease, o.freeze, o.quiet = 1500, 3*time.Second, 2*time.Second, 4500*time.Millisecond, 45*time.Second
+		o.workflows, o.stepLease, o.workflowLease = 1500, 3*time.Second, 2*time.Second
+		o.freeze, o.pause, o.quiet = 4500*time.Millisecond, 1500*time.Millisecond, 75*time.Second
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), time.Hour)
 	defer cancel()
@@ -83,11 +103,11 @@ func run() error {
 	if err := h.load(ctx); err != nil {
 		return err
 	}
+	fmt.Printf("faults stopped after %v, waiting for the rest to finish\n", time.Since(began).Round(time.Second))
 	if err := h.drain(ctx); err != nil {
 		return err
 	}
-	fmt.Printf("%d workflows in %v, faults %v, slowest recovery %v\n", o.workflows, time.Since(began).Round(time.Second), h.faults, h.slowest())
-	return h.check(ctx)
+	return h.report(ctx, time.Since(began))
 }
 
 func (h *harness) startAll(ctx context.Context, dir string) (func(), error) {
@@ -115,9 +135,11 @@ func (h *harness) startAll(ctx context.Context, dir string) (func(), error) {
 	if err != nil {
 		return stop, err
 	}
+	h.db = pg
 	cleanup = append(cleanup, func() { _ = pg.Terminate(context.Background()) })
-	dbURL := fmt.Sprintf("postgres://postgres:test@127.0.0.1:%d/postgres?sslmode=disable", dbPort)
-	if h.pool, err = pgxpool.New(ctx, dbURL); err != nil {
+	const dbURL = "postgres://postgres:test@%s/postgres?sslmode=disable"
+	database := fmt.Sprintf("127.0.0.1:%d", dbPort)
+	if h.pool, err = pgxpool.New(ctx, fmt.Sprintf(dbURL, database)); err != nil {
 		return stop, err
 	}
 	cleanup = append(cleanup, h.pool.Close)
@@ -126,32 +148,52 @@ func (h *harness) startAll(ctx context.Context, dir string) (func(), error) {
 	if err != nil {
 		return stop, err
 	}
-	port, err := freePort()
-	if err != nil {
-		return stop, err
-	}
+	h.bank = loan.NewBank(func(_, _, _, _ string) {})
+	h.bank.Flakiness = 0.05
+	bank := httptest.NewServer(h.bank)
+	bank.Config.ErrorLog = log.New(io.Discard, "", 0) // it drops connections on purpose
+	cleanup = append(cleanup, bank.Close)
+
 	const token = "crashtest"
-	address := fmt.Sprintf("127.0.0.1:%d", port)
-	if h.server, err = newProc(dir, "server", filepath.Join(filepath.Dir(self), "stepwell"), "STEPWELL_TOKEN="+token, "STEPWELL_DATABASE_URL="+dbURL,
-		"STEPWELL_LISTEN="+address, "STEPWELL_STEP_LEASE="+h.stepLease.String(), "STEPWELL_WORKFLOW_LEASE="+h.workflowLease.String()); err != nil {
-		return stop, err
+	var direct, proxied []string
+	for i := range 2 {
+		name := fmt.Sprintf("server-%d", i+1)
+		port, err := freePort()
+		if err != nil {
+			return stop, err
+		}
+		address := fmt.Sprintf("127.0.0.1:%d", port)
+		toDB, dbAddress, err := newLink(name+"-db", database)
+		if err != nil {
+			return stop, err
+		}
+		toServer, front, err := newLink(name, address)
+		if err != nil {
+			return stop, err
+		}
+		h.links = append(h.links, toDB, toServer)
+		direct, proxied = append(direct, "http://"+address), append(proxied, "http://"+front)
+		p, err := newProc(dir, name, filepath.Join(filepath.Dir(self), "stepwell"), "STEPWELL_TOKEN="+token, "STEPWELL_DATABASE_URL="+fmt.Sprintf(dbURL, dbAddress),
+			"STEPWELL_LISTEN="+address, "STEPWELL_STEP_LEASE="+h.stepLease.String(), "STEPWELL_WORKFLOW_LEASE="+h.workflowLease.String())
+		if err != nil {
+			return stop, err
+		}
+		h.servers = append(h.servers, p)
 	}
-	procs := []*proc{h.server}
 	for i := range h.options.workers {
-		w, err := newProc(dir, fmt.Sprintf("worker-%d", i+1), self, "STEPWELL_TOKEN="+token, "STEPWELL_SERVER=http://"+address)
+		w, err := newProc(dir, fmt.Sprintf("worker-%d", i+1), self, "STEPWELL_TOKEN="+token, "STEPWELL_SERVER="+strings.Join(proxied, ","), "BANK_URL="+bank.URL)
 		if err != nil {
 			return stop, err
 		}
 		h.workers = append(h.workers, w)
-		procs = append(procs, w)
 	}
-	for _, p := range procs {
+	for _, p := range append(h.servers[:2:2], h.workers...) {
 		if err := p.start(); err != nil {
 			return stop, err
 		}
 		cleanup = append(cleanup, func() { p.kill() })
 	}
-	h.client = sw.NewClient(token, "http://"+address)
+	h.client = sw.NewClient(token, direct...)
 	for range 100 {
 		if _, err = h.client.ListRuns(ctx, &pb.ListRunsRequest{Limit: 1}); err == nil {
 			return stop, nil
@@ -180,75 +222,62 @@ func (h *harness) load(ctx context.Context) error {
 		}
 		time.Sleep(50 * time.Millisecond)
 	}
+	h.customers.Wait()
 	stop()
 	wg.Wait()
 	return nil
 }
 
+// start applies for loan n and decides, from the seed, what else happens to it.
 func (h *harness) start(ctx context.Context, n int) error {
-	var err error
-	for range 100 {
-		if _, err = h.client.StartWorkflow(ctx, &pb.StartWorkflowRequest{WorkflowId: fmt.Sprintf("crash-%d", n), Type: "crash.v1", Queue: "crash", Input: fmt.Sprint(n)}); err == nil {
-			return nil
+	rng := rand.New(rand.NewPCG(h.seed, uint64(n)+1)) //nolint:gosec // repeatable on purpose
+	app := loan.Application{ID: fmt.Sprintf("loan-%d", n), Customer: fmt.Sprintf("Customer %d", n), Account: "open", Amount: 1000 + rng.Int64N(9000)}
+	if rng.IntN(10) == 0 {
+		app.Account = loan.ClosedAccount
+	}
+	input, err := json.Marshal(app)
+	if err != nil {
+		return err
+	}
+	err = insist(ctx, func() error {
+		_, err := h.client.StartWorkflow(ctx, &pb.StartWorkflowRequest{WorkflowId: app.ID, Type: loan.Workflow, Queue: loan.Queue, Input: string(input)})
+		return err
+	})
+	if err != nil {
+		return err
+	}
+	wait, declined, cancelled, sends := time.Duration(rng.Int64N(int64(2*time.Second))), rng.IntN(20) == 0, rng.IntN(20) == 0, 1+rng.IntN(2)
+	h.customers.Go(func() {
+		time.Sleep(wait)
+		answer := fmt.Sprintf(`{"approved":%t,"by":"crashtest"}`, !declined)
+		for range sends { // the same signal ID, so it must count once
+			err := insist(ctx, func() error {
+				_, err := h.client.SignalWorkflow(ctx, &pb.SignalWorkflowRequest{WorkflowId: app.ID, Name: "approval", SignalId: "decision", Payload: answer})
+				return err
+			})
+			if err != nil {
+				fmt.Fprintln(os.Stderr, "approve", app.ID, err)
+			}
+		}
+		if cancelled {
+			_ = insist(ctx, func() error { // the loan may have finished first
+				_, err := h.client.CancelWorkflow(ctx, &pb.CancelWorkflowRequest{WorkflowId: app.ID})
+				return err
+			})
+		}
+	})
+	return nil
+}
+
+// insist repeats a call while the servers can't be reached.
+func insist(ctx context.Context, call func() error) error {
+	for {
+		err := call()
+		if code := connect.CodeOf(err); err == nil || (code != connect.CodeUnavailable && code != connect.CodeDeadlineExceeded) || ctx.Err() != nil {
+			return err
 		}
 		time.Sleep(200 * time.Millisecond)
 	}
-	return err
-}
-
-func (h *harness) breakThings(ctx context.Context) {
-	rng := rand.New(rand.NewPCG(h.seed, 0)) //nolint:gosec // repeatable on purpose
-	var wg sync.WaitGroup
-	defer wg.Wait()
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		case <-time.After(500*time.Millisecond + rand.N(time.Second)): //nolint:gosec // timing
-		}
-		w := h.workers[rng.IntN(len(h.workers))]
-		if rng.IntN(3) > 0 {
-			h.count("worker killed")
-			wg.Go(func() { h.killWorker(ctx, w) })
-		} else {
-			h.count("worker frozen")
-			wg.Go(func() { w.freeze(h.freeze) })
-		}
-	}
-}
-
-func (h *harness) count(fault string) {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	h.faults[fault]++
-}
-
-// killWorker kills a worker, starts a new one, and times how long the steps it held were stranded.
-func (h *harness) killWorker(ctx context.Context, w *proc) {
-	id := w.kill()
-	died := time.Now()
-	if err := w.start(); err != nil {
-		fmt.Fprintln(os.Stderr, "restart", w.name, err)
-	}
-	for ctx.Err() == nil {
-		var held int
-		err := h.pool.QueryRow(ctx, `SELECT count(*) FROM step_tasks WHERE worker_id = $1`, id).Scan(&held)
-		if err == nil && held == 0 {
-			h.mu.Lock()
-			h.recovery = append(h.recovery, time.Since(died))
-			h.mu.Unlock()
-			return
-		}
-		time.Sleep(100 * time.Millisecond)
-	}
-}
-
-func (h *harness) slowest() time.Duration {
-	var worst time.Duration
-	for _, d := range h.recovery {
-		worst = max(worst, d)
-	}
-	return worst.Round(100 * time.Millisecond)
 }
 
 // drain waits until every run is closed, or until nothing has happened for h.quiet.
@@ -270,7 +299,7 @@ func (h *harness) drain(ctx context.Context) error {
 	return nil // the first rule reports what is stuck
 }
 
-func (h *harness) check(ctx context.Context) error {
+func (h *harness) report(ctx context.Context, took time.Duration) error {
 	verdicts, err := checkDatabase(ctx, h.pool, h.workflows)
 	if err != nil {
 		return err
@@ -279,20 +308,64 @@ func (h *harness) check(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	failed := false
-	for _, v := range append(verdicts, replayed) {
-		mark := "ok  "
-		if v.violations != 0 {
-			mark, failed = "FAIL", true
-		}
-		fmt.Printf("%s %s", mark, v.rule)
-		if v.violations != 0 {
-			fmt.Printf(": %d violations %s", v.violations, v.example)
-		}
-		fmt.Println()
+	bank, err := checkBank(ctx, h.pool, h.bank.Ledger())
+	if err != nil {
+		return err
 	}
-	if failed {
+	var out strings.Builder
+	fmt.Fprintf(&out, "%d loans in %v, seed %d, %d workers, 2 servers, %v step lease\n\n", h.workflows, took.Round(time.Second), h.seed, len(h.workers), h.stepLease)
+	for _, name := range slices.Sorted(maps.Keys(h.faults)) {
+		fmt.Fprintf(&out, "- %s: %d\n", name, h.faults[name])
+	}
+	statuses, err := h.count(ctx, `SELECT coalesce(result->>'status', status), count(*) FROM runs GROUP BY 1 ORDER BY 1`)
+	if err != nil {
+		return err
+	}
+	retried, err := h.count(ctx, `SELECT 'finished steps that needed another attempt', count(*) FROM events WHERE type = 'StepCompleted' AND (payload->>'attempt')::int > 1`)
+	if err != nil {
+		return err
+	}
+	fmt.Fprintf(&out, "\nLoans: %s. %s.\n", statuses, retried)
+	if n := len(h.recovery); n > 0 {
+		slices.Sort(h.recovery)
+		fmt.Fprintf(&out, "Killed workers holding steps: %d. Their steps were picked up after %v (median) and %v (slowest).\n",
+			n, h.recovery[n/2].Round(100*time.Millisecond), h.recovery[n-1].Round(100*time.Millisecond))
+	}
+	fmt.Fprintln(&out)
+	broken := false
+	for _, v := range slices.Concat(verdicts, []verdict{replayed}, bank) {
+		if v.violations == 0 {
+			fmt.Fprintf(&out, "- ok: %s\n", v.rule)
+			continue
+		}
+		broken = true
+		fmt.Fprintf(&out, "- BROKEN: %s: %d violations %s\n", v.rule, v.violations, v.example)
+	}
+	fmt.Print(out.String())
+	if broken {
 		return errors.New("a rule was broken")
 	}
+	if h.save != "" {
+		text := "# Crash test report\n\nWritten by `make crashtest`.\n\n" + out.String()
+		return os.WriteFile(h.save, []byte(text), 0o644) //nolint:gosec // a public report
+	}
 	return nil
+}
+
+func (h *harness) count(ctx context.Context, query string) (string, error) {
+	rows, err := h.pool.Query(ctx, query)
+	if err != nil {
+		return "", err
+	}
+	defer rows.Close()
+	var parts []string
+	for rows.Next() {
+		var what string
+		var n int
+		if err := rows.Scan(&what, &n); err != nil {
+			return "", err
+		}
+		parts = append(parts, fmt.Sprintf("%s %d", what, n))
+	}
+	return strings.Join(parts, ", "), rows.Err()
 }

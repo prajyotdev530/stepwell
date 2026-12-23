@@ -8,6 +8,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"github.com/prajyotdev530/stepwell/examples/loan"
 	pb "github.com/prajyotdev530/stepwell/gen/stepwell/v1"
 	sw "github.com/prajyotdev530/stepwell/sdk"
 )
@@ -75,7 +76,7 @@ func checkReplay(ctx context.Context, pool *pgxpool.Pool) (verdict, error) {
 		if len(events) == 0 {
 			return
 		}
-		if err := sw.CheckReplay(workflow, run, events); err != nil {
+		if err := sw.CheckReplay(loan.LoanApproval, run, events); err != nil {
 			v.violations++
 			v.example = run + ": " + err.Error()
 		}
@@ -96,4 +97,41 @@ func checkReplay(ctx context.Context, pool *pgxpool.Pool) (verdict, error) {
 	}
 	replay()
 	return v, rows.Err()
+}
+
+// checkBank compares what Stepwell recorded with what the bank did.
+func checkBank(ctx context.Context, pool *pgxpool.Pool, ledger map[string]loan.Record) ([]verdict, error) {
+	paid := verdict{rule: "the bank paid every loan marked paid exactly once, and no other loan"}
+	failed := verdict{rule: "every failed payout released its funds exactly once"}
+	stuck := verdict{rule: "no funds stay reserved for a loan that was not paid"}
+	rows, err := pool.Query(ctx, `SELECT r.workflow_id, coalesce(r.result->>'status', r.status),
+		EXISTS (SELECT 1 FROM events s JOIN events f ON f.run_id = s.run_id AND f.command_id = s.command_id
+		        WHERE s.run_id = r.id AND s.type = 'StepScheduled' AND s.payload->>'name' = 'pay_out' AND f.type = 'StepFailed')
+		FROM runs r`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	add := func(v *verdict, broken bool, id, status string, rec loan.Record) {
+		if broken {
+			v.violations++
+			v.example = fmt.Sprintf("%s (%s): %+v", id, status, rec)
+		}
+	}
+	for rows.Next() {
+		var id, status string
+		var payoutFailed bool
+		if err := rows.Scan(&id, &status, &payoutFailed); err != nil {
+			return nil, err
+		}
+		rec := ledger[id]
+		want := 0
+		if status == "paid" {
+			want = 1
+		}
+		add(&paid, rec.Payments != want, id, status, rec)
+		add(&failed, payoutFailed && rec.Releases != 1, id, status, rec)
+		add(&stuck, rec.Held && rec.Payments == 0, id, status, rec)
+	}
+	return []verdict{paid, failed, stuck}, rows.Err()
 }

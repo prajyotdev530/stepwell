@@ -10,7 +10,9 @@ import (
 	"time"
 
 	toxiproxy "github.com/Shopify/toxiproxy/v2"
+	"github.com/moby/moby/client"
 	"github.com/rs/zerolog"
+	"github.com/testcontainers/testcontainers-go"
 )
 
 // link is a network connection that can be slowed down or cut.
@@ -84,18 +86,26 @@ func (h *harness) breakThings(ctx context.Context) {
 		case n < 18:
 			do("network cut", func() error { return wire.cut(span) })
 		default:
-			do("PostgreSQL restarted", h.restartDatabase)
+			do("PostgreSQL killed", h.restartDatabase)
 		}
 	}
 }
 
-// restartDatabase stops PostgreSQL without warning, as a power cut would.
+// restartDatabase kills PostgreSQL without letting it shut down, as a power cut would.
 func (h *harness) restartDatabase() error {
 	h.dbMu.Lock()
 	defer h.dbMu.Unlock()
 	ctx := context.Background()
-	now := time.Duration(0)
-	if err := h.db.Stop(ctx, &now); err != nil {
+	docker, err := testcontainers.NewDockerClientWithOpts(ctx)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = docker.Close() }()
+	if _, err := docker.ContainerKill(ctx, h.db.GetContainerID(), client.ContainerKillOptions{Signal: "KILL"}); err != nil {
+		return err
+	}
+	// Stop waits until the container is really down and resets its state for Start.
+	if err := h.db.Stop(ctx, nil); err != nil {
 		return err
 	}
 	return h.db.Start(ctx)

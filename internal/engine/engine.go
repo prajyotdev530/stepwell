@@ -44,10 +44,11 @@ type Engine struct {
 	q    *store.Queries
 	set  Settings
 	log  *slog.Logger
+	met  metrics
 }
 
 func New(pool *pgxpool.Pool, set Settings, log *slog.Logger) *Engine {
-	return &Engine{pool: pool, q: store.New(pool), set: set, log: log}
+	return &Engine{pool: pool, q: store.New(pool), set: set, log: log, met: newMetrics()}
 }
 
 // change collects what one transaction does to a locked run.

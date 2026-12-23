@@ -1,4 +1,4 @@
-LINT = go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
+LINT = GOTOOLCHAIN=$(shell go env GOVERSION) go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
 SQLC = go run github.com/sqlc-dev/sqlc/cmd/sqlc@v1.31.1
 BUF  = go run github.com/bufbuild/buf/cmd/buf@v1.76.0
 
@@ -19,7 +19,7 @@ demo:
 	./examples/loan/demo.sh
 
 crashtest: build
-	./bin/crashtest $(ARGS)
+	./bin/crashtest $(or $(ARGS),-report crashtest/report.md)
 
 generate:
 	$(SQLC) generate

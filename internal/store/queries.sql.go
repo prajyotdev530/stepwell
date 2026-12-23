@@ -739,6 +739,46 @@ func (q *Queries) LockWorkflowTask(ctx context.Context, runID pgtype.UUID) (Work
 	return i, err
 }
 
+const now = `-- name: Now :one
+SELECT clock_timestamp()::timestamptz
+`
+
+func (q *Queries) Now(ctx context.Context) (pgtype.Timestamptz, error) {
+	row := q.db.QueryRow(ctx, now)
+	var column_1 pgtype.Timestamptz
+	err := row.Scan(&column_1)
+	return column_1, err
+}
+
+const releaseStepTask = `-- name: ReleaseStepTask :execrows
+UPDATE step_tasks
+SET worker_id = NULL, available_at = now(),
+    max_attempts = LEAST(max_attempts::bigint + 1, 2147483647)::int,
+    last_error = jsonb_build_object('message', 'released by ' || worker_id || ' while shutting down')
+WHERE run_id = $1 AND command_id = $2
+  AND worker_id = $3::text AND attempt = $4
+`
+
+type ReleaseStepTaskParams struct {
+	RunID     pgtype.UUID
+	CommandID int64
+	WorkerID  string
+	Attempt   int32
+}
+
+func (q *Queries) ReleaseStepTask(ctx context.Context, arg ReleaseStepTaskParams) (int64, error) {
+	result, err := q.db.Exec(ctx, releaseStepTask,
+		arg.RunID,
+		arg.CommandID,
+		arg.WorkerID,
+		arg.Attempt,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const releaseWorkflowTask = `-- name: ReleaseWorkflowTask :exec
 UPDATE workflow_tasks
 SET worker_id = NULL, failures = 0,

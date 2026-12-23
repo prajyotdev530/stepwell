@@ -194,6 +194,8 @@ message CompleteStepResponse {}
 message FailStepRequest {
   StepClaim claim = 1;
   Error error = 2;
+  // Set by a worker that is shutting down: the step goes to another worker at once.
+  bool release = 3;
 }
 message FailStepResponse {}
 message HeartbeatStepRequest {

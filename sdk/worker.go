@@ -16,9 +16,14 @@ import (
 const (
 	pollInterval = 100 * time.Millisecond
 	reportFor    = time.Minute // how long to keep retrying a report nobody has answered
+	// Docker and systemd kill a process some seconds after asking it to stop, 10 for Docker.
+	shutdownGrace = 7 * time.Second
 )
 
-var errClaimLost = errors.New("claim lost")
+var (
+	errClaimLost = errors.New("claim lost")
+	errShutdown  = errors.New("worker is shutting down")
+)
 
 // Worker runs workflows and steps from one queue. It talks only to the server.
 type Worker struct {
@@ -27,6 +32,7 @@ type Worker struct {
 	id     string
 	flows  map[string]workflowFunc
 	steps  map[string]stepFunc
+	grace  time.Duration
 
 	// MaxSteps and MaxWorkflows limit how many tasks run at once.
 	MaxSteps, MaxWorkflows int
@@ -34,7 +40,7 @@ type Worker struct {
 
 // NewWorker creates a worker. Its ID must be different from every other live worker's.
 func NewWorker(client stepwellv1connect.StepwellServiceClient, queue, id string) *Worker {
-	return &Worker{client: client, queue: queue, id: id, MaxSteps: 10, MaxWorkflows: 4,
+	return &Worker{client: client, queue: queue, id: id, grace: shutdownGrace, MaxSteps: 10, MaxWorkflows: 4,
 		flows: map[string]workflowFunc{}, steps: map[string]stepFunc{}}
 }
 
@@ -46,17 +52,21 @@ func RegisterStep[I, O any](w *Worker, name string, fn func(context.Context, I) 
 	w.steps[name] = wrapStep(fn)
 }
 
-// Run works until ctx is done, then finishes the tasks it already holds.
+// Run works until ctx is done. It then finishes the tasks it holds, and hands back any step
+// that takes too long, so that a deploy never leaves a lease to run out.
 func (w *Worker) Run(ctx context.Context) {
+	tasks, abort := context.WithCancelCause(context.WithoutCancel(ctx))
+	defer abort(nil)
+	defer context.AfterFunc(ctx, func() { time.AfterFunc(w.grace, func() { abort(errShutdown) }) })()
 	var wg sync.WaitGroup
 	wg.Go(func() {
-		pollLoop(ctx, w.MaxWorkflows, func(ctx context.Context, n int32) ([]*pb.WorkflowTask, error) {
+		pollLoop(ctx, tasks, w.MaxWorkflows, func(ctx context.Context, n int32) ([]*pb.WorkflowTask, error) {
 			res, err := w.client.PollWorkflowTask(ctx, &pb.PollWorkflowTaskRequest{Queue: w.queue, WorkerId: w.id, MaxTasks: n})
 			return res.GetTasks(), err
 		}, w.runWorkflow)
 	})
 	wg.Go(func() {
-		pollLoop(ctx, w.MaxSteps, func(ctx context.Context, n int32) ([]*pb.StepTask, error) {
+		pollLoop(ctx, tasks, w.MaxSteps, func(ctx context.Context, n int32) ([]*pb.StepTask, error) {
 			res, err := w.client.PollStepTask(ctx, &pb.PollStepTaskRequest{Queue: w.queue, WorkerId: w.id, MaxTasks: n})
 			return res.GetTasks(), err
 		}, w.runStep)
@@ -66,14 +76,13 @@ func (w *Worker) Run(ctx context.Context) {
 
 // pollLoop keeps up to slots tasks running. A poll is never cut short by shutdown, because
 // the server may already have handed out tasks in a reply that is still on its way.
-func pollLoop[T any](ctx context.Context, slots int, fetch func(context.Context, int32) ([]T, error), handle func(context.Context, T)) {
+func pollLoop[T any](ctx, background context.Context, slots int, fetch func(context.Context, int32) ([]T, error), handle func(context.Context, T)) {
 	if slots == 0 {
 		return
 	}
 	running := make(chan struct{}, slots)
 	var wg sync.WaitGroup
 	defer wg.Wait()
-	background := context.WithoutCancel(ctx)
 	for {
 		select {
 		case <-ctx.Done():
@@ -85,7 +94,7 @@ func pollLoop[T any](ctx context.Context, slots int, fetch func(context.Context,
 			running <- struct{}{} // only this goroutine adds, so this cannot block
 			free++
 		}
-		tasks, err := fetch(background, int32(free)) //nolint:gosec // a small slot count
+		tasks, err := fetch(context.WithoutCancel(ctx), int32(free)) //nolint:gosec // a small slot count
 		if err != nil {
 			slog.Warn("poll failed", "error", err)
 		}
@@ -135,6 +144,7 @@ func report(ctx context.Context, call func(context.Context) error) error {
 }
 
 func (w *Worker) runWorkflow(ctx context.Context, t *pb.WorkflowTask) {
+	ctx = context.WithoutCancel(ctx)
 	log := slog.With("run_id", t.RunId, "worker_id", w.id)
 	d := w.replayTask(t)
 	cause := errors.Join(d.mismatch, d.failure)
@@ -178,6 +188,7 @@ func (w *Worker) runStep(ctx context.Context, t *pb.StepTask) {
 	log := slog.With("run_id", t.RunId, "step", t.Name, "attempt", t.Attempt, "worker_id", w.id)
 	claim := &pb.StepClaim{RunId: t.RunId, CommandId: t.CommandId, WorkerId: w.id, Attempt: t.Attempt}
 	out, err := w.callStep(ctx, t, claim)
+	ctx = context.WithoutCancel(ctx) // reports go out even during shutdown
 	if errors.Is(err, errClaimLost) {
 		log.Warn("step abandoned", "error", err)
 		return
@@ -197,7 +208,7 @@ func (w *Worker) runStep(ctx context.Context, t *pb.StepTask) {
 	}
 	log.Info("step failed", "error", err)
 	err = report(ctx, func(ctx context.Context) error {
-		_, reportErr := w.client.FailStep(ctx, &pb.FailStepRequest{Claim: claim, Error: stepFailure(err)})
+		_, reportErr := w.client.FailStep(ctx, &pb.FailStepRequest{Claim: claim, Error: stepFailure(err), Release: errors.Is(err, errShutdown)})
 		return reportErr
 	})
 	if err != nil {
@@ -222,25 +233,29 @@ func (w *Worker) callStep(ctx context.Context, t *pb.StepTask, claim *pb.StepCla
 		out []byte
 		err error
 	}
+	var r reply
 	done := make(chan reply, 1)
 	go func() {
 		out, err := fn(ctx, []byte(t.Input))
 		done <- reply{out, err}
 	}()
 	select {
-	case r := <-done:
+	case r = <-done:
 		return r.out, r.err
 	case <-ctx.Done():
 	}
 	select {
-	case r := <-done:
-		if errors.Is(context.Cause(ctx), errClaimLost) {
-			return nil, errClaimLost
+	case r = <-done:
+		if r.err == nil {
+			return r.out, nil // it finished anyway
 		}
-		return r.out, r.err
 	case <-time.After(pollInterval):
-		return nil, errClaimLost
+		r.err = errClaimLost
 	}
+	if cause := context.Cause(ctx); errors.Is(cause, errClaimLost) || errors.Is(cause, errShutdown) {
+		return nil, cause
+	}
+	return nil, r.err
 }
 
 func (w *Worker) heartbeat(ctx context.Context, every time.Duration, claim *pb.StepClaim, stop context.CancelCauseFunc) {

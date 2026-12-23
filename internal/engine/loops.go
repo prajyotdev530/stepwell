@@ -44,6 +44,7 @@ func (e *Engine) failExhausted(ctx context.Context) error {
 		return err
 	}
 	for _, r := range rows {
+		expired := false
 		err := e.withRun(ctx, byID(ctx, r.RunID), func(c *change) error {
 			task, err := c.LockExhaustedStepTask(ctx, store.LockExhaustedStepTaskParams(r))
 			if errors.Is(err, pgx.ErrNoRows) {
@@ -52,10 +53,14 @@ func (e *Engine) failExhausted(ctx context.Context) error {
 			if err != nil {
 				return err
 			}
+			expired = true
 			return c.finish(ctx, history.StepFailed, task, history.Outcome{Error: &history.Error{Message: "last attempt ended without a report from " + task.WorkerID.String}})
 		})
 		if err != nil {
 			return err
+		}
+		if expired {
+			e.met.expired.WithLabelValues("step").Inc()
 		}
 	}
 	return nil

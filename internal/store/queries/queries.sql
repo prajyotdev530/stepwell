@@ -138,6 +138,17 @@ UPDATE step_tasks
 SET worker_id = NULL, last_error = $3, available_at = now() + sqlc.arg(delay)::interval
 WHERE run_id = $1 AND command_id = $2;
 
+-- name: ReleaseStepTask :execrows
+UPDATE step_tasks
+SET worker_id = NULL, available_at = now(),
+    max_attempts = LEAST(max_attempts::bigint + 1, 2147483647)::int,
+    last_error = jsonb_build_object('message', 'released by ' || worker_id || ' while shutting down')
+WHERE run_id = sqlc.arg(run_id) AND command_id = sqlc.arg(command_id)
+  AND worker_id = sqlc.arg(worker_id)::text AND attempt = sqlc.arg(attempt);
+
+-- name: Now :one
+SELECT clock_timestamp()::timestamptz;
+
 -- name: DeleteStepTask :exec
 DELETE FROM step_tasks WHERE run_id = $1 AND command_id = $2;
 

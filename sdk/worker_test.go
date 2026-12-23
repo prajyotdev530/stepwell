@@ -24,6 +24,7 @@ import (
 type system struct {
 	t      *testing.T
 	pool   *pgxpool.Pool
+	engine *engine.Engine
 	client stepwellv1connect.StepwellServiceClient
 }
 
@@ -36,7 +37,7 @@ func newSystem(t *testing.T, set engine.Settings) *system {
 	wg.Go(func() { e.Run(ctx) })
 	srv := httptest.NewServer(server.New(e, "secret"))
 	t.Cleanup(func() { srv.Close(); stop(); wg.Wait() })
-	return &system{t: t, pool: pool, client: NewClient("secret", srv.URL)}
+	return &system{t: t, pool: pool, engine: e, client: NewClient("secret", srv.URL)}
 }
 
 // worker starts a worker that stops with the test.

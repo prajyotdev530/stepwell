@@ -38,6 +38,7 @@ func (e *Engine) PollWorkflowTasks(ctx context.Context, queue, worker string, li
 	}
 	tasks := make([]WorkflowTask, 0, len(claimed))
 	for _, t := range claimed {
+		e.met.claimed("workflow", t.ReadyAt, t.ClaimedAt, t.Expired)
 		events, err := e.q.GetEvents(ctx, t.RunID)
 		if err != nil {
 			return nil, err

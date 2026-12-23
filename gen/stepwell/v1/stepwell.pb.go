@@ -2095,9 +2095,11 @@ func (*CompleteStepResponse) Descriptor() ([]byte, []int) {
 }
 
 type FailStepRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Claim         *StepClaim             `protobuf:"bytes,1,opt,name=claim,proto3" json:"claim,omitempty"`
-	Error         *Error                 `protobuf:"bytes,2,opt,name=error,proto3" json:"error,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Claim *StepClaim             `protobuf:"bytes,1,opt,name=claim,proto3" json:"claim,omitempty"`
+	Error *Error                 `protobuf:"bytes,2,opt,name=error,proto3" json:"error,omitempty"`
+	// Set by a worker that is shutting down: the step goes to another worker at once.
+	Release       bool `protobuf:"varint,3,opt,name=release,proto3" json:"release,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2144,6 +2146,13 @@ func (x *FailStepRequest) GetError() *Error {
 		return x.Error
 	}
 	return nil
+}
+
+func (x *FailStepRequest) GetRelease() bool {
+	if x != nil {
+		return x.Release
+	}
+	return false
 }
 
 type FailStepResponse struct {
@@ -2417,10 +2426,11 @@ const file_stepwell_v1_stepwell_proto_rawDesc = "" +
 	"\x13CompleteStepRequest\x12,\n" +
 	"\x05claim\x18\x01 \x01(\v2\x16.stepwell.v1.StepClaimR\x05claim\x12\x16\n" +
 	"\x06result\x18\x02 \x01(\tR\x06result\"\x16\n" +
-	"\x14CompleteStepResponse\"i\n" +
+	"\x14CompleteStepResponse\"\x83\x01\n" +
 	"\x0fFailStepRequest\x12,\n" +
 	"\x05claim\x18\x01 \x01(\v2\x16.stepwell.v1.StepClaimR\x05claim\x12(\n" +
-	"\x05error\x18\x02 \x01(\v2\x12.stepwell.v1.ErrorR\x05error\"\x12\n" +
+	"\x05error\x18\x02 \x01(\v2\x12.stepwell.v1.ErrorR\x05error\x12\x18\n" +
+	"\arelease\x18\x03 \x01(\bR\arelease\"\x12\n" +
 	"\x10FailStepResponse\"D\n" +
 	"\x14HeartbeatStepRequest\x12,\n" +
 	"\x05claim\x18\x01 \x01(\v2\x16.stepwell.v1.StepClaimR\x05claim\"\x17\n" +

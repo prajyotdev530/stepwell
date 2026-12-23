@@ -613,6 +613,38 @@ func (q *Queries) ListRuns(ctx context.Context, arg ListRunsParams) ([]Run, erro
 	return items, nil
 }
 
+const lockExhaustedStepTask = `-- name: LockExhaustedStepTask :one
+SELECT run_id, command_id, queue, name, input, attempt, max_attempts, backoff, start_to_close, available_at, deadline, worker_id, last_error FROM step_tasks
+WHERE run_id = $1 AND command_id = $2 AND available_at <= now() AND attempt >= max_attempts
+FOR UPDATE
+`
+
+type LockExhaustedStepTaskParams struct {
+	RunID     pgtype.UUID
+	CommandID int64
+}
+
+func (q *Queries) LockExhaustedStepTask(ctx context.Context, arg LockExhaustedStepTaskParams) (StepTask, error) {
+	row := q.db.QueryRow(ctx, lockExhaustedStepTask, arg.RunID, arg.CommandID)
+	var i StepTask
+	err := row.Scan(
+		&i.RunID,
+		&i.CommandID,
+		&i.Queue,
+		&i.Name,
+		&i.Input,
+		&i.Attempt,
+		&i.MaxAttempts,
+		&i.Backoff,
+		&i.StartToClose,
+		&i.AvailableAt,
+		&i.Deadline,
+		&i.WorkerID,
+		&i.LastError,
+	)
+	return i, err
+}
+
 const lockRun = `-- name: LockRun :one
 SELECT id, workflow_id, type, queue, status, input, result, error, last_seq, created_at, closed_at FROM runs WHERE id = $1 FOR UPDATE
 `

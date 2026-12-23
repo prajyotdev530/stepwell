@@ -10,6 +10,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	pb "github.com/prajyotdev530/stepwell/gen/stepwell/v1"
+	"github.com/prajyotdev530/stepwell/internal/history"
 	"github.com/prajyotdev530/stepwell/internal/store"
 )
 
@@ -79,4 +80,13 @@ func toEvents(rows []store.Event) []*pb.Event {
 		events[i] = &pb.Event{Seq: e.Seq, Type: e.Type, CommandId: e.CommandID.Int64, Payload: string(e.Payload), CreatedAt: timestamppb.New(e.CreatedAt.Time)}
 	}
 	return events
+}
+
+func workflowType(events []*pb.Event) (string, error) {
+	var started history.Started
+	if len(events) == 0 {
+		return "", errors.New("history is empty")
+	}
+	err := json.Unmarshal([]byte(events[0].Payload), &started)
+	return started.Type, err
 }

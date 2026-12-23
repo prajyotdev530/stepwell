@@ -543,6 +543,1540 @@ func (x *CloseRun) GetError() *Error {
 	return nil
 }
 
+type Run struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	WorkflowId    string                 `protobuf:"bytes,1,opt,name=workflow_id,json=workflowId,proto3" json:"workflow_id,omitempty"`
+	RunId         string                 `protobuf:"bytes,2,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	Type          string                 `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"`
+	Queue         string                 `protobuf:"bytes,4,opt,name=queue,proto3" json:"queue,omitempty"`
+	Status        string                 `protobuf:"bytes,5,opt,name=status,proto3" json:"status,omitempty"`
+	Input         string                 `protobuf:"bytes,6,opt,name=input,proto3" json:"input,omitempty"`
+	Result        string                 `protobuf:"bytes,7,opt,name=result,proto3" json:"result,omitempty"`
+	Error         string                 `protobuf:"bytes,8,opt,name=error,proto3" json:"error,omitempty"`
+	LastSeq       int64                  `protobuf:"varint,9,opt,name=last_seq,json=lastSeq,proto3" json:"last_seq,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	ClosedAt      *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=closed_at,json=closedAt,proto3" json:"closed_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Run) Reset() {
+	*x = Run{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Run) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Run) ProtoMessage() {}
+
+func (x *Run) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Run.ProtoReflect.Descriptor instead.
+func (*Run) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *Run) GetWorkflowId() string {
+	if x != nil {
+		return x.WorkflowId
+	}
+	return ""
+}
+
+func (x *Run) GetRunId() string {
+	if x != nil {
+		return x.RunId
+	}
+	return ""
+}
+
+func (x *Run) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *Run) GetQueue() string {
+	if x != nil {
+		return x.Queue
+	}
+	return ""
+}
+
+func (x *Run) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *Run) GetInput() string {
+	if x != nil {
+		return x.Input
+	}
+	return ""
+}
+
+func (x *Run) GetResult() string {
+	if x != nil {
+		return x.Result
+	}
+	return ""
+}
+
+func (x *Run) GetError() string {
+	if x != nil {
+		return x.Error
+	}
+	return ""
+}
+
+func (x *Run) GetLastSeq() int64 {
+	if x != nil {
+		return x.LastSeq
+	}
+	return 0
+}
+
+func (x *Run) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *Run) GetClosedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ClosedAt
+	}
+	return nil
+}
+
+type PendingStep struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	CommandId   int64                  `protobuf:"varint,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	Name        string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Attempt     int32                  `protobuf:"varint,3,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	MaxAttempts int32                  `protobuf:"varint,4,opt,name=max_attempts,json=maxAttempts,proto3" json:"max_attempts,omitempty"`
+	// Empty while no worker holds the step.
+	WorkerId      string                 `protobuf:"bytes,5,opt,name=worker_id,json=workerId,proto3" json:"worker_id,omitempty"`
+	LastError     string                 `protobuf:"bytes,6,opt,name=last_error,json=lastError,proto3" json:"last_error,omitempty"`
+	AvailableAt   *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=available_at,json=availableAt,proto3" json:"available_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PendingStep) Reset() {
+	*x = PendingStep{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PendingStep) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PendingStep) ProtoMessage() {}
+
+func (x *PendingStep) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PendingStep.ProtoReflect.Descriptor instead.
+func (*PendingStep) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *PendingStep) GetCommandId() int64 {
+	if x != nil {
+		return x.CommandId
+	}
+	return 0
+}
+
+func (x *PendingStep) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *PendingStep) GetAttempt() int32 {
+	if x != nil {
+		return x.Attempt
+	}
+	return 0
+}
+
+func (x *PendingStep) GetMaxAttempts() int32 {
+	if x != nil {
+		return x.MaxAttempts
+	}
+	return 0
+}
+
+func (x *PendingStep) GetWorkerId() string {
+	if x != nil {
+		return x.WorkerId
+	}
+	return ""
+}
+
+func (x *PendingStep) GetLastError() string {
+	if x != nil {
+		return x.LastError
+	}
+	return ""
+}
+
+func (x *PendingStep) GetAvailableAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.AvailableAt
+	}
+	return nil
+}
+
+type WorkflowTask struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RunId         string                 `protobuf:"bytes,1,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	Claim         int64                  `protobuf:"varint,2,opt,name=claim,proto3" json:"claim,omitempty"`
+	Events        []*Event               `protobuf:"bytes,3,rep,name=events,proto3" json:"events,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorkflowTask) Reset() {
+	*x = WorkflowTask{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkflowTask) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkflowTask) ProtoMessage() {}
+
+func (x *WorkflowTask) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkflowTask.ProtoReflect.Descriptor instead.
+func (*WorkflowTask) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *WorkflowTask) GetRunId() string {
+	if x != nil {
+		return x.RunId
+	}
+	return ""
+}
+
+func (x *WorkflowTask) GetClaim() int64 {
+	if x != nil {
+		return x.Claim
+	}
+	return 0
+}
+
+func (x *WorkflowTask) GetEvents() []*Event {
+	if x != nil {
+		return x.Events
+	}
+	return nil
+}
+
+type StepTask struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RunId         string                 `protobuf:"bytes,1,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	CommandId     int64                  `protobuf:"varint,2,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Input         string                 `protobuf:"bytes,4,opt,name=input,proto3" json:"input,omitempty"`
+	Attempt       int32                  `protobuf:"varint,5,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	StartToClose  *durationpb.Duration   `protobuf:"bytes,6,opt,name=start_to_close,json=startToClose,proto3" json:"start_to_close,omitempty"`
+	Lease         *durationpb.Duration   `protobuf:"bytes,7,opt,name=lease,proto3" json:"lease,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StepTask) Reset() {
+	*x = StepTask{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StepTask) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StepTask) ProtoMessage() {}
+
+func (x *StepTask) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StepTask.ProtoReflect.Descriptor instead.
+func (*StepTask) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *StepTask) GetRunId() string {
+	if x != nil {
+		return x.RunId
+	}
+	return ""
+}
+
+func (x *StepTask) GetCommandId() int64 {
+	if x != nil {
+		return x.CommandId
+	}
+	return 0
+}
+
+func (x *StepTask) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *StepTask) GetInput() string {
+	if x != nil {
+		return x.Input
+	}
+	return ""
+}
+
+func (x *StepTask) GetAttempt() int32 {
+	if x != nil {
+		return x.Attempt
+	}
+	return 0
+}
+
+func (x *StepTask) GetStartToClose() *durationpb.Duration {
+	if x != nil {
+		return x.StartToClose
+	}
+	return nil
+}
+
+func (x *StepTask) GetLease() *durationpb.Duration {
+	if x != nil {
+		return x.Lease
+	}
+	return nil
+}
+
+type StepClaim struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RunId         string                 `protobuf:"bytes,1,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	CommandId     int64                  `protobuf:"varint,2,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	WorkerId      string                 `protobuf:"bytes,3,opt,name=worker_id,json=workerId,proto3" json:"worker_id,omitempty"`
+	Attempt       int32                  `protobuf:"varint,4,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StepClaim) Reset() {
+	*x = StepClaim{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StepClaim) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StepClaim) ProtoMessage() {}
+
+func (x *StepClaim) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StepClaim.ProtoReflect.Descriptor instead.
+func (*StepClaim) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *StepClaim) GetRunId() string {
+	if x != nil {
+		return x.RunId
+	}
+	return ""
+}
+
+func (x *StepClaim) GetCommandId() int64 {
+	if x != nil {
+		return x.CommandId
+	}
+	return 0
+}
+
+func (x *StepClaim) GetWorkerId() string {
+	if x != nil {
+		return x.WorkerId
+	}
+	return ""
+}
+
+func (x *StepClaim) GetAttempt() int32 {
+	if x != nil {
+		return x.Attempt
+	}
+	return 0
+}
+
+type StartWorkflowRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	WorkflowId    string                 `protobuf:"bytes,1,opt,name=workflow_id,json=workflowId,proto3" json:"workflow_id,omitempty"`
+	Type          string                 `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
+	Queue         string                 `protobuf:"bytes,3,opt,name=queue,proto3" json:"queue,omitempty"`
+	Input         string                 `protobuf:"bytes,4,opt,name=input,proto3" json:"input,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StartWorkflowRequest) Reset() {
+	*x = StartWorkflowRequest{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartWorkflowRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartWorkflowRequest) ProtoMessage() {}
+
+func (x *StartWorkflowRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StartWorkflowRequest.ProtoReflect.Descriptor instead.
+func (*StartWorkflowRequest) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *StartWorkflowRequest) GetWorkflowId() string {
+	if x != nil {
+		return x.WorkflowId
+	}
+	return ""
+}
+
+func (x *StartWorkflowRequest) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *StartWorkflowRequest) GetQueue() string {
+	if x != nil {
+		return x.Queue
+	}
+	return ""
+}
+
+func (x *StartWorkflowRequest) GetInput() string {
+	if x != nil {
+		return x.Input
+	}
+	return ""
+}
+
+type StartWorkflowResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Run           *Run                   `protobuf:"bytes,1,opt,name=run,proto3" json:"run,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StartWorkflowResponse) Reset() {
+	*x = StartWorkflowResponse{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartWorkflowResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartWorkflowResponse) ProtoMessage() {}
+
+func (x *StartWorkflowResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StartWorkflowResponse.ProtoReflect.Descriptor instead.
+func (*StartWorkflowResponse) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *StartWorkflowResponse) GetRun() *Run {
+	if x != nil {
+		return x.Run
+	}
+	return nil
+}
+
+type GetRunRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	WorkflowId    string                 `protobuf:"bytes,1,opt,name=workflow_id,json=workflowId,proto3" json:"workflow_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetRunRequest) Reset() {
+	*x = GetRunRequest{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetRunRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetRunRequest) ProtoMessage() {}
+
+func (x *GetRunRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetRunRequest.ProtoReflect.Descriptor instead.
+func (*GetRunRequest) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *GetRunRequest) GetWorkflowId() string {
+	if x != nil {
+		return x.WorkflowId
+	}
+	return ""
+}
+
+type GetRunResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Run           *Run                   `protobuf:"bytes,1,opt,name=run,proto3" json:"run,omitempty"`
+	PendingSteps  []*PendingStep         `protobuf:"bytes,2,rep,name=pending_steps,json=pendingSteps,proto3" json:"pending_steps,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetRunResponse) Reset() {
+	*x = GetRunResponse{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetRunResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetRunResponse) ProtoMessage() {}
+
+func (x *GetRunResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetRunResponse.ProtoReflect.Descriptor instead.
+func (*GetRunResponse) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *GetRunResponse) GetRun() *Run {
+	if x != nil {
+		return x.Run
+	}
+	return nil
+}
+
+func (x *GetRunResponse) GetPendingSteps() []*PendingStep {
+	if x != nil {
+		return x.PendingSteps
+	}
+	return nil
+}
+
+type ListRunsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
+	Limit         int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListRunsRequest) Reset() {
+	*x = ListRunsRequest{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListRunsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListRunsRequest) ProtoMessage() {}
+
+func (x *ListRunsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListRunsRequest.ProtoReflect.Descriptor instead.
+func (*ListRunsRequest) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ListRunsRequest) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *ListRunsRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type ListRunsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Runs          []*Run                 `protobuf:"bytes,1,rep,name=runs,proto3" json:"runs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListRunsResponse) Reset() {
+	*x = ListRunsResponse{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListRunsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListRunsResponse) ProtoMessage() {}
+
+func (x *ListRunsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListRunsResponse.ProtoReflect.Descriptor instead.
+func (*ListRunsResponse) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *ListRunsResponse) GetRuns() []*Run {
+	if x != nil {
+		return x.Runs
+	}
+	return nil
+}
+
+type GetHistoryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	WorkflowId    string                 `protobuf:"bytes,1,opt,name=workflow_id,json=workflowId,proto3" json:"workflow_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetHistoryRequest) Reset() {
+	*x = GetHistoryRequest{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetHistoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetHistoryRequest) ProtoMessage() {}
+
+func (x *GetHistoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetHistoryRequest.ProtoReflect.Descriptor instead.
+func (*GetHistoryRequest) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *GetHistoryRequest) GetWorkflowId() string {
+	if x != nil {
+		return x.WorkflowId
+	}
+	return ""
+}
+
+type GetHistoryResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Events        []*Event               `protobuf:"bytes,1,rep,name=events,proto3" json:"events,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetHistoryResponse) Reset() {
+	*x = GetHistoryResponse{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetHistoryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetHistoryResponse) ProtoMessage() {}
+
+func (x *GetHistoryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetHistoryResponse.ProtoReflect.Descriptor instead.
+func (*GetHistoryResponse) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *GetHistoryResponse) GetEvents() []*Event {
+	if x != nil {
+		return x.Events
+	}
+	return nil
+}
+
+type PollWorkflowTaskRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Queue         string                 `protobuf:"bytes,1,opt,name=queue,proto3" json:"queue,omitempty"`
+	WorkerId      string                 `protobuf:"bytes,2,opt,name=worker_id,json=workerId,proto3" json:"worker_id,omitempty"`
+	MaxTasks      int32                  `protobuf:"varint,3,opt,name=max_tasks,json=maxTasks,proto3" json:"max_tasks,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PollWorkflowTaskRequest) Reset() {
+	*x = PollWorkflowTaskRequest{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PollWorkflowTaskRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PollWorkflowTaskRequest) ProtoMessage() {}
+
+func (x *PollWorkflowTaskRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PollWorkflowTaskRequest.ProtoReflect.Descriptor instead.
+func (*PollWorkflowTaskRequest) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *PollWorkflowTaskRequest) GetQueue() string {
+	if x != nil {
+		return x.Queue
+	}
+	return ""
+}
+
+func (x *PollWorkflowTaskRequest) GetWorkerId() string {
+	if x != nil {
+		return x.WorkerId
+	}
+	return ""
+}
+
+func (x *PollWorkflowTaskRequest) GetMaxTasks() int32 {
+	if x != nil {
+		return x.MaxTasks
+	}
+	return 0
+}
+
+type PollWorkflowTaskResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Tasks         []*WorkflowTask        `protobuf:"bytes,1,rep,name=tasks,proto3" json:"tasks,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PollWorkflowTaskResponse) Reset() {
+	*x = PollWorkflowTaskResponse{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PollWorkflowTaskResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PollWorkflowTaskResponse) ProtoMessage() {}
+
+func (x *PollWorkflowTaskResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PollWorkflowTaskResponse.ProtoReflect.Descriptor instead.
+func (*PollWorkflowTaskResponse) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *PollWorkflowTaskResponse) GetTasks() []*WorkflowTask {
+	if x != nil {
+		return x.Tasks
+	}
+	return nil
+}
+
+type CompleteWorkflowTaskRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RunId         string                 `protobuf:"bytes,1,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	WorkerId      string                 `protobuf:"bytes,2,opt,name=worker_id,json=workerId,proto3" json:"worker_id,omitempty"`
+	Claim         int64                  `protobuf:"varint,3,opt,name=claim,proto3" json:"claim,omitempty"`
+	SeenSeq       int64                  `protobuf:"varint,4,opt,name=seen_seq,json=seenSeq,proto3" json:"seen_seq,omitempty"`
+	Commands      []*Command             `protobuf:"bytes,5,rep,name=commands,proto3" json:"commands,omitempty"`
+	Close         *CloseRun              `protobuf:"bytes,6,opt,name=close,proto3" json:"close,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompleteWorkflowTaskRequest) Reset() {
+	*x = CompleteWorkflowTaskRequest{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteWorkflowTaskRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteWorkflowTaskRequest) ProtoMessage() {}
+
+func (x *CompleteWorkflowTaskRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteWorkflowTaskRequest.ProtoReflect.Descriptor instead.
+func (*CompleteWorkflowTaskRequest) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *CompleteWorkflowTaskRequest) GetRunId() string {
+	if x != nil {
+		return x.RunId
+	}
+	return ""
+}
+
+func (x *CompleteWorkflowTaskRequest) GetWorkerId() string {
+	if x != nil {
+		return x.WorkerId
+	}
+	return ""
+}
+
+func (x *CompleteWorkflowTaskRequest) GetClaim() int64 {
+	if x != nil {
+		return x.Claim
+	}
+	return 0
+}
+
+func (x *CompleteWorkflowTaskRequest) GetSeenSeq() int64 {
+	if x != nil {
+		return x.SeenSeq
+	}
+	return 0
+}
+
+func (x *CompleteWorkflowTaskRequest) GetCommands() []*Command {
+	if x != nil {
+		return x.Commands
+	}
+	return nil
+}
+
+func (x *CompleteWorkflowTaskRequest) GetClose() *CloseRun {
+	if x != nil {
+		return x.Close
+	}
+	return nil
+}
+
+type CompleteWorkflowTaskResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// False if the workflow tried to finish while a signal or cancel request was waiting.
+	Accepted      bool `protobuf:"varint,1,opt,name=accepted,proto3" json:"accepted,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompleteWorkflowTaskResponse) Reset() {
+	*x = CompleteWorkflowTaskResponse{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteWorkflowTaskResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteWorkflowTaskResponse) ProtoMessage() {}
+
+func (x *CompleteWorkflowTaskResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteWorkflowTaskResponse.ProtoReflect.Descriptor instead.
+func (*CompleteWorkflowTaskResponse) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *CompleteWorkflowTaskResponse) GetAccepted() bool {
+	if x != nil {
+		return x.Accepted
+	}
+	return false
+}
+
+type FailWorkflowTaskRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RunId         string                 `protobuf:"bytes,1,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	WorkerId      string                 `protobuf:"bytes,2,opt,name=worker_id,json=workerId,proto3" json:"worker_id,omitempty"`
+	Claim         int64                  `protobuf:"varint,3,opt,name=claim,proto3" json:"claim,omitempty"`
+	Error         *Error                 `protobuf:"bytes,4,opt,name=error,proto3" json:"error,omitempty"`
+	Mismatch      bool                   `protobuf:"varint,5,opt,name=mismatch,proto3" json:"mismatch,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FailWorkflowTaskRequest) Reset() {
+	*x = FailWorkflowTaskRequest{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FailWorkflowTaskRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FailWorkflowTaskRequest) ProtoMessage() {}
+
+func (x *FailWorkflowTaskRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FailWorkflowTaskRequest.ProtoReflect.Descriptor instead.
+func (*FailWorkflowTaskRequest) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *FailWorkflowTaskRequest) GetRunId() string {
+	if x != nil {
+		return x.RunId
+	}
+	return ""
+}
+
+func (x *FailWorkflowTaskRequest) GetWorkerId() string {
+	if x != nil {
+		return x.WorkerId
+	}
+	return ""
+}
+
+func (x *FailWorkflowTaskRequest) GetClaim() int64 {
+	if x != nil {
+		return x.Claim
+	}
+	return 0
+}
+
+func (x *FailWorkflowTaskRequest) GetError() *Error {
+	if x != nil {
+		return x.Error
+	}
+	return nil
+}
+
+func (x *FailWorkflowTaskRequest) GetMismatch() bool {
+	if x != nil {
+		return x.Mismatch
+	}
+	return false
+}
+
+type FailWorkflowTaskResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FailWorkflowTaskResponse) Reset() {
+	*x = FailWorkflowTaskResponse{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FailWorkflowTaskResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FailWorkflowTaskResponse) ProtoMessage() {}
+
+func (x *FailWorkflowTaskResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FailWorkflowTaskResponse.ProtoReflect.Descriptor instead.
+func (*FailWorkflowTaskResponse) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{26}
+}
+
+type PollStepTaskRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Queue         string                 `protobuf:"bytes,1,opt,name=queue,proto3" json:"queue,omitempty"`
+	WorkerId      string                 `protobuf:"bytes,2,opt,name=worker_id,json=workerId,proto3" json:"worker_id,omitempty"`
+	MaxTasks      int32                  `protobuf:"varint,3,opt,name=max_tasks,json=maxTasks,proto3" json:"max_tasks,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PollStepTaskRequest) Reset() {
+	*x = PollStepTaskRequest{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PollStepTaskRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PollStepTaskRequest) ProtoMessage() {}
+
+func (x *PollStepTaskRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PollStepTaskRequest.ProtoReflect.Descriptor instead.
+func (*PollStepTaskRequest) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *PollStepTaskRequest) GetQueue() string {
+	if x != nil {
+		return x.Queue
+	}
+	return ""
+}
+
+func (x *PollStepTaskRequest) GetWorkerId() string {
+	if x != nil {
+		return x.WorkerId
+	}
+	return ""
+}
+
+func (x *PollStepTaskRequest) GetMaxTasks() int32 {
+	if x != nil {
+		return x.MaxTasks
+	}
+	return 0
+}
+
+type PollStepTaskResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Tasks         []*StepTask            `protobuf:"bytes,1,rep,name=tasks,proto3" json:"tasks,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PollStepTaskResponse) Reset() {
+	*x = PollStepTaskResponse{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PollStepTaskResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PollStepTaskResponse) ProtoMessage() {}
+
+func (x *PollStepTaskResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PollStepTaskResponse.ProtoReflect.Descriptor instead.
+func (*PollStepTaskResponse) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *PollStepTaskResponse) GetTasks() []*StepTask {
+	if x != nil {
+		return x.Tasks
+	}
+	return nil
+}
+
+type CompleteStepRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Claim         *StepClaim             `protobuf:"bytes,1,opt,name=claim,proto3" json:"claim,omitempty"`
+	Result        string                 `protobuf:"bytes,2,opt,name=result,proto3" json:"result,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompleteStepRequest) Reset() {
+	*x = CompleteStepRequest{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteStepRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteStepRequest) ProtoMessage() {}
+
+func (x *CompleteStepRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteStepRequest.ProtoReflect.Descriptor instead.
+func (*CompleteStepRequest) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *CompleteStepRequest) GetClaim() *StepClaim {
+	if x != nil {
+		return x.Claim
+	}
+	return nil
+}
+
+func (x *CompleteStepRequest) GetResult() string {
+	if x != nil {
+		return x.Result
+	}
+	return ""
+}
+
+type CompleteStepResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompleteStepResponse) Reset() {
+	*x = CompleteStepResponse{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteStepResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteStepResponse) ProtoMessage() {}
+
+func (x *CompleteStepResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteStepResponse.ProtoReflect.Descriptor instead.
+func (*CompleteStepResponse) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{30}
+}
+
+type FailStepRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Claim         *StepClaim             `protobuf:"bytes,1,opt,name=claim,proto3" json:"claim,omitempty"`
+	Error         *Error                 `protobuf:"bytes,2,opt,name=error,proto3" json:"error,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FailStepRequest) Reset() {
+	*x = FailStepRequest{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FailStepRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FailStepRequest) ProtoMessage() {}
+
+func (x *FailStepRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FailStepRequest.ProtoReflect.Descriptor instead.
+func (*FailStepRequest) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *FailStepRequest) GetClaim() *StepClaim {
+	if x != nil {
+		return x.Claim
+	}
+	return nil
+}
+
+func (x *FailStepRequest) GetError() *Error {
+	if x != nil {
+		return x.Error
+	}
+	return nil
+}
+
+type FailStepResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FailStepResponse) Reset() {
+	*x = FailStepResponse{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FailStepResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FailStepResponse) ProtoMessage() {}
+
+func (x *FailStepResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FailStepResponse.ProtoReflect.Descriptor instead.
+func (*FailStepResponse) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{32}
+}
+
+type HeartbeatStepRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Claim         *StepClaim             `protobuf:"bytes,1,opt,name=claim,proto3" json:"claim,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *HeartbeatStepRequest) Reset() {
+	*x = HeartbeatStepRequest{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HeartbeatStepRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HeartbeatStepRequest) ProtoMessage() {}
+
+func (x *HeartbeatStepRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HeartbeatStepRequest.ProtoReflect.Descriptor instead.
+func (*HeartbeatStepRequest) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *HeartbeatStepRequest) GetClaim() *StepClaim {
+	if x != nil {
+		return x.Claim
+	}
+	return nil
+}
+
+type HeartbeatStepResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *HeartbeatStepResponse) Reset() {
+	*x = HeartbeatStepResponse{}
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HeartbeatStepResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HeartbeatStepResponse) ProtoMessage() {}
+
+func (x *HeartbeatStepResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_stepwell_v1_stepwell_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HeartbeatStepResponse.ProtoReflect.Descriptor instead.
+func (*HeartbeatStepResponse) Descriptor() ([]byte, []int) {
+	return file_stepwell_v1_stepwell_proto_rawDescGZIP(), []int{34}
+}
+
 var File_stepwell_v1_stepwell_proto protoreflect.FileDescriptor
 
 const file_stepwell_v1_stepwell_proto_rawDesc = "" +
@@ -587,7 +2121,127 @@ const file_stepwell_v1_stepwell_proto_rawDesc = "" +
 	"\bCloseRun\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\tR\x06status\x12\x16\n" +
 	"\x06result\x18\x02 \x01(\tR\x06result\x12(\n" +
-	"\x05error\x18\x03 \x01(\v2\x12.stepwell.v1.ErrorR\x05errorB>Z<github.com/prajyotdev530/stepwell/gen/stepwell/v1;stepwellv1b\x06proto3"
+	"\x05error\x18\x03 \x01(\v2\x12.stepwell.v1.ErrorR\x05error\"\xd2\x02\n" +
+	"\x03Run\x12\x1f\n" +
+	"\vworkflow_id\x18\x01 \x01(\tR\n" +
+	"workflowId\x12\x15\n" +
+	"\x06run_id\x18\x02 \x01(\tR\x05runId\x12\x12\n" +
+	"\x04type\x18\x03 \x01(\tR\x04type\x12\x14\n" +
+	"\x05queue\x18\x04 \x01(\tR\x05queue\x12\x16\n" +
+	"\x06status\x18\x05 \x01(\tR\x06status\x12\x14\n" +
+	"\x05input\x18\x06 \x01(\tR\x05input\x12\x16\n" +
+	"\x06result\x18\a \x01(\tR\x06result\x12\x14\n" +
+	"\x05error\x18\b \x01(\tR\x05error\x12\x19\n" +
+	"\blast_seq\x18\t \x01(\x03R\alastSeq\x129\n" +
+	"\n" +
+	"created_at\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x127\n" +
+	"\tclosed_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\bclosedAt\"\xf8\x01\n" +
+	"\vPendingStep\x12\x1d\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\x03R\tcommandId\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
+	"\aattempt\x18\x03 \x01(\x05R\aattempt\x12!\n" +
+	"\fmax_attempts\x18\x04 \x01(\x05R\vmaxAttempts\x12\x1b\n" +
+	"\tworker_id\x18\x05 \x01(\tR\bworkerId\x12\x1d\n" +
+	"\n" +
+	"last_error\x18\x06 \x01(\tR\tlastError\x12=\n" +
+	"\favailable_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\vavailableAt\"g\n" +
+	"\fWorkflowTask\x12\x15\n" +
+	"\x06run_id\x18\x01 \x01(\tR\x05runId\x12\x14\n" +
+	"\x05claim\x18\x02 \x01(\x03R\x05claim\x12*\n" +
+	"\x06events\x18\x03 \x03(\v2\x12.stepwell.v1.EventR\x06events\"\xf6\x01\n" +
+	"\bStepTask\x12\x15\n" +
+	"\x06run_id\x18\x01 \x01(\tR\x05runId\x12\x1d\n" +
+	"\n" +
+	"command_id\x18\x02 \x01(\x03R\tcommandId\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12\x14\n" +
+	"\x05input\x18\x04 \x01(\tR\x05input\x12\x18\n" +
+	"\aattempt\x18\x05 \x01(\x05R\aattempt\x12?\n" +
+	"\x0estart_to_close\x18\x06 \x01(\v2\x19.google.protobuf.DurationR\fstartToClose\x12/\n" +
+	"\x05lease\x18\a \x01(\v2\x19.google.protobuf.DurationR\x05lease\"x\n" +
+	"\tStepClaim\x12\x15\n" +
+	"\x06run_id\x18\x01 \x01(\tR\x05runId\x12\x1d\n" +
+	"\n" +
+	"command_id\x18\x02 \x01(\x03R\tcommandId\x12\x1b\n" +
+	"\tworker_id\x18\x03 \x01(\tR\bworkerId\x12\x18\n" +
+	"\aattempt\x18\x04 \x01(\x05R\aattempt\"w\n" +
+	"\x14StartWorkflowRequest\x12\x1f\n" +
+	"\vworkflow_id\x18\x01 \x01(\tR\n" +
+	"workflowId\x12\x12\n" +
+	"\x04type\x18\x02 \x01(\tR\x04type\x12\x14\n" +
+	"\x05queue\x18\x03 \x01(\tR\x05queue\x12\x14\n" +
+	"\x05input\x18\x04 \x01(\tR\x05input\";\n" +
+	"\x15StartWorkflowResponse\x12\"\n" +
+	"\x03run\x18\x01 \x01(\v2\x10.stepwell.v1.RunR\x03run\"0\n" +
+	"\rGetRunRequest\x12\x1f\n" +
+	"\vworkflow_id\x18\x01 \x01(\tR\n" +
+	"workflowId\"s\n" +
+	"\x0eGetRunResponse\x12\"\n" +
+	"\x03run\x18\x01 \x01(\v2\x10.stepwell.v1.RunR\x03run\x12=\n" +
+	"\rpending_steps\x18\x02 \x03(\v2\x18.stepwell.v1.PendingStepR\fpendingSteps\"?\n" +
+	"\x0fListRunsRequest\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status\x12\x14\n" +
+	"\x05limit\x18\x02 \x01(\x05R\x05limit\"8\n" +
+	"\x10ListRunsResponse\x12$\n" +
+	"\x04runs\x18\x01 \x03(\v2\x10.stepwell.v1.RunR\x04runs\"4\n" +
+	"\x11GetHistoryRequest\x12\x1f\n" +
+	"\vworkflow_id\x18\x01 \x01(\tR\n" +
+	"workflowId\"@\n" +
+	"\x12GetHistoryResponse\x12*\n" +
+	"\x06events\x18\x01 \x03(\v2\x12.stepwell.v1.EventR\x06events\"i\n" +
+	"\x17PollWorkflowTaskRequest\x12\x14\n" +
+	"\x05queue\x18\x01 \x01(\tR\x05queue\x12\x1b\n" +
+	"\tworker_id\x18\x02 \x01(\tR\bworkerId\x12\x1b\n" +
+	"\tmax_tasks\x18\x03 \x01(\x05R\bmaxTasks\"K\n" +
+	"\x18PollWorkflowTaskResponse\x12/\n" +
+	"\x05tasks\x18\x01 \x03(\v2\x19.stepwell.v1.WorkflowTaskR\x05tasks\"\xe1\x01\n" +
+	"\x1bCompleteWorkflowTaskRequest\x12\x15\n" +
+	"\x06run_id\x18\x01 \x01(\tR\x05runId\x12\x1b\n" +
+	"\tworker_id\x18\x02 \x01(\tR\bworkerId\x12\x14\n" +
+	"\x05claim\x18\x03 \x01(\x03R\x05claim\x12\x19\n" +
+	"\bseen_seq\x18\x04 \x01(\x03R\aseenSeq\x120\n" +
+	"\bcommands\x18\x05 \x03(\v2\x14.stepwell.v1.CommandR\bcommands\x12+\n" +
+	"\x05close\x18\x06 \x01(\v2\x15.stepwell.v1.CloseRunR\x05close\":\n" +
+	"\x1cCompleteWorkflowTaskResponse\x12\x1a\n" +
+	"\baccepted\x18\x01 \x01(\bR\baccepted\"\xa9\x01\n" +
+	"\x17FailWorkflowTaskRequest\x12\x15\n" +
+	"\x06run_id\x18\x01 \x01(\tR\x05runId\x12\x1b\n" +
+	"\tworker_id\x18\x02 \x01(\tR\bworkerId\x12\x14\n" +
+	"\x05claim\x18\x03 \x01(\x03R\x05claim\x12(\n" +
+	"\x05error\x18\x04 \x01(\v2\x12.stepwell.v1.ErrorR\x05error\x12\x1a\n" +
+	"\bmismatch\x18\x05 \x01(\bR\bmismatch\"\x1a\n" +
+	"\x18FailWorkflowTaskResponse\"e\n" +
+	"\x13PollStepTaskRequest\x12\x14\n" +
+	"\x05queue\x18\x01 \x01(\tR\x05queue\x12\x1b\n" +
+	"\tworker_id\x18\x02 \x01(\tR\bworkerId\x12\x1b\n" +
+	"\tmax_tasks\x18\x03 \x01(\x05R\bmaxTasks\"C\n" +
+	"\x14PollStepTaskResponse\x12+\n" +
+	"\x05tasks\x18\x01 \x03(\v2\x15.stepwell.v1.StepTaskR\x05tasks\"[\n" +
+	"\x13CompleteStepRequest\x12,\n" +
+	"\x05claim\x18\x01 \x01(\v2\x16.stepwell.v1.StepClaimR\x05claim\x12\x16\n" +
+	"\x06result\x18\x02 \x01(\tR\x06result\"\x16\n" +
+	"\x14CompleteStepResponse\"i\n" +
+	"\x0fFailStepRequest\x12,\n" +
+	"\x05claim\x18\x01 \x01(\v2\x16.stepwell.v1.StepClaimR\x05claim\x12(\n" +
+	"\x05error\x18\x02 \x01(\v2\x12.stepwell.v1.ErrorR\x05error\"\x12\n" +
+	"\x10FailStepResponse\"D\n" +
+	"\x14HeartbeatStepRequest\x12,\n" +
+	"\x05claim\x18\x01 \x01(\v2\x16.stepwell.v1.StepClaimR\x05claim\"\x17\n" +
+	"\x15HeartbeatStepResponse2\xbe\a\n" +
+	"\x0fStepwellService\x12V\n" +
+	"\rStartWorkflow\x12!.stepwell.v1.StartWorkflowRequest\x1a\".stepwell.v1.StartWorkflowResponse\x12A\n" +
+	"\x06GetRun\x12\x1a.stepwell.v1.GetRunRequest\x1a\x1b.stepwell.v1.GetRunResponse\x12G\n" +
+	"\bListRuns\x12\x1c.stepwell.v1.ListRunsRequest\x1a\x1d.stepwell.v1.ListRunsResponse\x12M\n" +
+	"\n" +
+	"GetHistory\x12\x1e.stepwell.v1.GetHistoryRequest\x1a\x1f.stepwell.v1.GetHistoryResponse\x12_\n" +
+	"\x10PollWorkflowTask\x12$.stepwell.v1.PollWorkflowTaskRequest\x1a%.stepwell.v1.PollWorkflowTaskResponse\x12k\n" +
+	"\x14CompleteWorkflowTask\x12(.stepwell.v1.CompleteWorkflowTaskRequest\x1a).stepwell.v1.CompleteWorkflowTaskResponse\x12_\n" +
+	"\x10FailWorkflowTask\x12$.stepwell.v1.FailWorkflowTaskRequest\x1a%.stepwell.v1.FailWorkflowTaskResponse\x12S\n" +
+	"\fPollStepTask\x12 .stepwell.v1.PollStepTaskRequest\x1a!.stepwell.v1.PollStepTaskResponse\x12S\n" +
+	"\fCompleteStep\x12 .stepwell.v1.CompleteStepRequest\x1a!.stepwell.v1.CompleteStepResponse\x12G\n" +
+	"\bFailStep\x12\x1c.stepwell.v1.FailStepRequest\x1a\x1d.stepwell.v1.FailStepResponse\x12V\n" +
+	"\rHeartbeatStep\x12!.stepwell.v1.HeartbeatStepRequest\x1a\".stepwell.v1.HeartbeatStepResponseB>Z<github.com/prajyotdev530/stepwell/gen/stepwell/v1;stepwellv1b\x06proto3"
 
 var (
 	file_stepwell_v1_stepwell_proto_rawDescOnce sync.Once
@@ -601,36 +2255,105 @@ func file_stepwell_v1_stepwell_proto_rawDescGZIP() []byte {
 	return file_stepwell_v1_stepwell_proto_rawDescData
 }
 
-var file_stepwell_v1_stepwell_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_stepwell_v1_stepwell_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
 var file_stepwell_v1_stepwell_proto_goTypes = []any{
-	(*Event)(nil),                 // 0: stepwell.v1.Event
-	(*Error)(nil),                 // 1: stepwell.v1.Error
-	(*RetryPolicy)(nil),           // 2: stepwell.v1.RetryPolicy
-	(*ScheduleStep)(nil),          // 3: stepwell.v1.ScheduleStep
-	(*StartTimer)(nil),            // 4: stepwell.v1.StartTimer
-	(*WaitSignal)(nil),            // 5: stepwell.v1.WaitSignal
-	(*Command)(nil),               // 6: stepwell.v1.Command
-	(*CloseRun)(nil),              // 7: stepwell.v1.CloseRun
-	(*timestamppb.Timestamp)(nil), // 8: google.protobuf.Timestamp
-	(*durationpb.Duration)(nil),   // 9: google.protobuf.Duration
+	(*Event)(nil),                        // 0: stepwell.v1.Event
+	(*Error)(nil),                        // 1: stepwell.v1.Error
+	(*RetryPolicy)(nil),                  // 2: stepwell.v1.RetryPolicy
+	(*ScheduleStep)(nil),                 // 3: stepwell.v1.ScheduleStep
+	(*StartTimer)(nil),                   // 4: stepwell.v1.StartTimer
+	(*WaitSignal)(nil),                   // 5: stepwell.v1.WaitSignal
+	(*Command)(nil),                      // 6: stepwell.v1.Command
+	(*CloseRun)(nil),                     // 7: stepwell.v1.CloseRun
+	(*Run)(nil),                          // 8: stepwell.v1.Run
+	(*PendingStep)(nil),                  // 9: stepwell.v1.PendingStep
+	(*WorkflowTask)(nil),                 // 10: stepwell.v1.WorkflowTask
+	(*StepTask)(nil),                     // 11: stepwell.v1.StepTask
+	(*StepClaim)(nil),                    // 12: stepwell.v1.StepClaim
+	(*StartWorkflowRequest)(nil),         // 13: stepwell.v1.StartWorkflowRequest
+	(*StartWorkflowResponse)(nil),        // 14: stepwell.v1.StartWorkflowResponse
+	(*GetRunRequest)(nil),                // 15: stepwell.v1.GetRunRequest
+	(*GetRunResponse)(nil),               // 16: stepwell.v1.GetRunResponse
+	(*ListRunsRequest)(nil),              // 17: stepwell.v1.ListRunsRequest
+	(*ListRunsResponse)(nil),             // 18: stepwell.v1.ListRunsResponse
+	(*GetHistoryRequest)(nil),            // 19: stepwell.v1.GetHistoryRequest
+	(*GetHistoryResponse)(nil),           // 20: stepwell.v1.GetHistoryResponse
+	(*PollWorkflowTaskRequest)(nil),      // 21: stepwell.v1.PollWorkflowTaskRequest
+	(*PollWorkflowTaskResponse)(nil),     // 22: stepwell.v1.PollWorkflowTaskResponse
+	(*CompleteWorkflowTaskRequest)(nil),  // 23: stepwell.v1.CompleteWorkflowTaskRequest
+	(*CompleteWorkflowTaskResponse)(nil), // 24: stepwell.v1.CompleteWorkflowTaskResponse
+	(*FailWorkflowTaskRequest)(nil),      // 25: stepwell.v1.FailWorkflowTaskRequest
+	(*FailWorkflowTaskResponse)(nil),     // 26: stepwell.v1.FailWorkflowTaskResponse
+	(*PollStepTaskRequest)(nil),          // 27: stepwell.v1.PollStepTaskRequest
+	(*PollStepTaskResponse)(nil),         // 28: stepwell.v1.PollStepTaskResponse
+	(*CompleteStepRequest)(nil),          // 29: stepwell.v1.CompleteStepRequest
+	(*CompleteStepResponse)(nil),         // 30: stepwell.v1.CompleteStepResponse
+	(*FailStepRequest)(nil),              // 31: stepwell.v1.FailStepRequest
+	(*FailStepResponse)(nil),             // 32: stepwell.v1.FailStepResponse
+	(*HeartbeatStepRequest)(nil),         // 33: stepwell.v1.HeartbeatStepRequest
+	(*HeartbeatStepResponse)(nil),        // 34: stepwell.v1.HeartbeatStepResponse
+	(*timestamppb.Timestamp)(nil),        // 35: google.protobuf.Timestamp
+	(*durationpb.Duration)(nil),          // 36: google.protobuf.Duration
 }
 var file_stepwell_v1_stepwell_proto_depIdxs = []int32{
-	8,  // 0: stepwell.v1.Event.created_at:type_name -> google.protobuf.Timestamp
-	9,  // 1: stepwell.v1.RetryPolicy.initial:type_name -> google.protobuf.Duration
-	9,  // 2: stepwell.v1.RetryPolicy.max:type_name -> google.protobuf.Duration
+	35, // 0: stepwell.v1.Event.created_at:type_name -> google.protobuf.Timestamp
+	36, // 1: stepwell.v1.RetryPolicy.initial:type_name -> google.protobuf.Duration
+	36, // 2: stepwell.v1.RetryPolicy.max:type_name -> google.protobuf.Duration
 	2,  // 3: stepwell.v1.ScheduleStep.retry:type_name -> stepwell.v1.RetryPolicy
-	9,  // 4: stepwell.v1.ScheduleStep.start_to_close:type_name -> google.protobuf.Duration
-	9,  // 5: stepwell.v1.StartTimer.duration:type_name -> google.protobuf.Duration
-	9,  // 6: stepwell.v1.WaitSignal.limit:type_name -> google.protobuf.Duration
+	36, // 4: stepwell.v1.ScheduleStep.start_to_close:type_name -> google.protobuf.Duration
+	36, // 5: stepwell.v1.StartTimer.duration:type_name -> google.protobuf.Duration
+	36, // 6: stepwell.v1.WaitSignal.limit:type_name -> google.protobuf.Duration
 	3,  // 7: stepwell.v1.Command.schedule_step:type_name -> stepwell.v1.ScheduleStep
 	4,  // 8: stepwell.v1.Command.start_timer:type_name -> stepwell.v1.StartTimer
 	5,  // 9: stepwell.v1.Command.wait_signal:type_name -> stepwell.v1.WaitSignal
 	1,  // 10: stepwell.v1.CloseRun.error:type_name -> stepwell.v1.Error
-	11, // [11:11] is the sub-list for method output_type
-	11, // [11:11] is the sub-list for method input_type
-	11, // [11:11] is the sub-list for extension type_name
-	11, // [11:11] is the sub-list for extension extendee
-	0,  // [0:11] is the sub-list for field type_name
+	35, // 11: stepwell.v1.Run.created_at:type_name -> google.protobuf.Timestamp
+	35, // 12: stepwell.v1.Run.closed_at:type_name -> google.protobuf.Timestamp
+	35, // 13: stepwell.v1.PendingStep.available_at:type_name -> google.protobuf.Timestamp
+	0,  // 14: stepwell.v1.WorkflowTask.events:type_name -> stepwell.v1.Event
+	36, // 15: stepwell.v1.StepTask.start_to_close:type_name -> google.protobuf.Duration
+	36, // 16: stepwell.v1.StepTask.lease:type_name -> google.protobuf.Duration
+	8,  // 17: stepwell.v1.StartWorkflowResponse.run:type_name -> stepwell.v1.Run
+	8,  // 18: stepwell.v1.GetRunResponse.run:type_name -> stepwell.v1.Run
+	9,  // 19: stepwell.v1.GetRunResponse.pending_steps:type_name -> stepwell.v1.PendingStep
+	8,  // 20: stepwell.v1.ListRunsResponse.runs:type_name -> stepwell.v1.Run
+	0,  // 21: stepwell.v1.GetHistoryResponse.events:type_name -> stepwell.v1.Event
+	10, // 22: stepwell.v1.PollWorkflowTaskResponse.tasks:type_name -> stepwell.v1.WorkflowTask
+	6,  // 23: stepwell.v1.CompleteWorkflowTaskRequest.commands:type_name -> stepwell.v1.Command
+	7,  // 24: stepwell.v1.CompleteWorkflowTaskRequest.close:type_name -> stepwell.v1.CloseRun
+	1,  // 25: stepwell.v1.FailWorkflowTaskRequest.error:type_name -> stepwell.v1.Error
+	11, // 26: stepwell.v1.PollStepTaskResponse.tasks:type_name -> stepwell.v1.StepTask
+	12, // 27: stepwell.v1.CompleteStepRequest.claim:type_name -> stepwell.v1.StepClaim
+	12, // 28: stepwell.v1.FailStepRequest.claim:type_name -> stepwell.v1.StepClaim
+	1,  // 29: stepwell.v1.FailStepRequest.error:type_name -> stepwell.v1.Error
+	12, // 30: stepwell.v1.HeartbeatStepRequest.claim:type_name -> stepwell.v1.StepClaim
+	13, // 31: stepwell.v1.StepwellService.StartWorkflow:input_type -> stepwell.v1.StartWorkflowRequest
+	15, // 32: stepwell.v1.StepwellService.GetRun:input_type -> stepwell.v1.GetRunRequest
+	17, // 33: stepwell.v1.StepwellService.ListRuns:input_type -> stepwell.v1.ListRunsRequest
+	19, // 34: stepwell.v1.StepwellService.GetHistory:input_type -> stepwell.v1.GetHistoryRequest
+	21, // 35: stepwell.v1.StepwellService.PollWorkflowTask:input_type -> stepwell.v1.PollWorkflowTaskRequest
+	23, // 36: stepwell.v1.StepwellService.CompleteWorkflowTask:input_type -> stepwell.v1.CompleteWorkflowTaskRequest
+	25, // 37: stepwell.v1.StepwellService.FailWorkflowTask:input_type -> stepwell.v1.FailWorkflowTaskRequest
+	27, // 38: stepwell.v1.StepwellService.PollStepTask:input_type -> stepwell.v1.PollStepTaskRequest
+	29, // 39: stepwell.v1.StepwellService.CompleteStep:input_type -> stepwell.v1.CompleteStepRequest
+	31, // 40: stepwell.v1.StepwellService.FailStep:input_type -> stepwell.v1.FailStepRequest
+	33, // 41: stepwell.v1.StepwellService.HeartbeatStep:input_type -> stepwell.v1.HeartbeatStepRequest
+	14, // 42: stepwell.v1.StepwellService.StartWorkflow:output_type -> stepwell.v1.StartWorkflowResponse
+	16, // 43: stepwell.v1.StepwellService.GetRun:output_type -> stepwell.v1.GetRunResponse
+	18, // 44: stepwell.v1.StepwellService.ListRuns:output_type -> stepwell.v1.ListRunsResponse
+	20, // 45: stepwell.v1.StepwellService.GetHistory:output_type -> stepwell.v1.GetHistoryResponse
+	22, // 46: stepwell.v1.StepwellService.PollWorkflowTask:output_type -> stepwell.v1.PollWorkflowTaskResponse
+	24, // 47: stepwell.v1.StepwellService.CompleteWorkflowTask:output_type -> stepwell.v1.CompleteWorkflowTaskResponse
+	26, // 48: stepwell.v1.StepwellService.FailWorkflowTask:output_type -> stepwell.v1.FailWorkflowTaskResponse
+	28, // 49: stepwell.v1.StepwellService.PollStepTask:output_type -> stepwell.v1.PollStepTaskResponse
+	30, // 50: stepwell.v1.StepwellService.CompleteStep:output_type -> stepwell.v1.CompleteStepResponse
+	32, // 51: stepwell.v1.StepwellService.FailStep:output_type -> stepwell.v1.FailStepResponse
+	34, // 52: stepwell.v1.StepwellService.HeartbeatStep:output_type -> stepwell.v1.HeartbeatStepResponse
+	42, // [42:53] is the sub-list for method output_type
+	31, // [31:42] is the sub-list for method input_type
+	31, // [31:31] is the sub-list for extension type_name
+	31, // [31:31] is the sub-list for extension extendee
+	0,  // [0:31] is the sub-list for field type_name
 }
 
 func init() { file_stepwell_v1_stepwell_proto_init() }
@@ -649,9 +2372,9 @@ func file_stepwell_v1_stepwell_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_stepwell_v1_stepwell_proto_rawDesc), len(file_stepwell_v1_stepwell_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   35,
 			NumExtensions: 0,
-			NumServices:   0,
+			NumServices:   1,
 		},
 		GoTypes:           file_stepwell_v1_stepwell_proto_goTypes,
 		DependencyIndexes: file_stepwell_v1_stepwell_proto_depIdxs,

@@ -134,7 +134,8 @@ func interval(d time.Duration) pgtype.Interval {
 	return pgtype.Interval{Microseconds: d.Microseconds(), Valid: true}
 }
 
-func duration(i pgtype.Interval) time.Duration {
+// Duration converts an interval column.
+func Duration(i pgtype.Interval) time.Duration {
 	return time.Duration(i.Microseconds)*time.Microsecond + time.Duration(i.Days)*24*time.Hour
 }
 
@@ -204,4 +205,18 @@ func toError(p *pb.Error) *history.Error {
 		return nil
 	}
 	return &history.Error{Message: p.Message, NonRetryable: p.NonRetryable}
+}
+
+func (e *Engine) StepLease() time.Duration { return e.set.StepLease }
+
+// ListRuns returns the newest runs, optionally with one status only.
+func (e *Engine) ListRuns(ctx context.Context, status string, limit int32) ([]store.Run, error) {
+	if limit <= 0 || limit > 200 {
+		limit = 200
+	}
+	return e.q.ListRuns(ctx, store.ListRunsParams{Status: status, MaxRows: limit})
+}
+
+func (e *Engine) PendingSteps(ctx context.Context, runID pgtype.UUID) ([]store.StepTask, error) {
+	return e.q.GetStepTasks(ctx, runID)
 }

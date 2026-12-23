@@ -65,7 +65,7 @@ func (c *change) reported(ctx context.Context, s StepClaim) bool {
 // finish saves a step's one outcome and wakes the workflow.
 func (c *change) finish(ctx context.Context, typ string, task store.StepTask, o history.Outcome) error {
 	o.Attempt, o.WorkerID, o.LastError = task.Attempt, task.WorkerID.String, task.LastError
-	claimedAt := task.Deadline.Time.Add(-duration(task.StartToClose))
+	claimedAt := task.Deadline.Time.Add(-Duration(task.StartToClose))
 	o.ClaimedAt = &claimedAt
 	if err := c.add(typ, task.CommandID, "", o); err != nil {
 		return err
@@ -116,4 +116,15 @@ func (e *Engine) FailStep(ctx context.Context, s StepClaim, cause *pb.Error) err
 		delay := backoff(time.Duration(d.InitialMS)*time.Millisecond, time.Duration(d.MaxMS)*time.Millisecond, task.Attempt)
 		return c.RetryStepTask(ctx, store.RetryStepTaskParams{RunID: s.RunID, CommandID: s.CommandID, LastError: raw, Delay: interval(delay)})
 	})
+}
+
+// HeartbeatStep renews a lease, but never past the attempt's deadline.
+func (e *Engine) HeartbeatStep(ctx context.Context, s StepClaim) error {
+	n, err := e.q.HeartbeatStep(ctx, store.HeartbeatStepParams{
+		RunID: s.RunID, CommandID: s.CommandID, WorkerID: s.WorkerID, Attempt: s.Attempt, Lease: interval(e.set.StepLease),
+	})
+	if err == nil && n == 0 {
+		return ErrStaleClaim
+	}
+	return err
 }

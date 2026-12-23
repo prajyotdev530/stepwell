@@ -146,6 +146,11 @@ SELECT run_id, command_id FROM step_tasks
 WHERE available_at <= now() AND attempt >= max_attempts
 LIMIT 100;
 
+-- name: LockExhaustedStepTask :one
+SELECT * FROM step_tasks
+WHERE run_id = $1 AND command_id = $2 AND available_at <= now() AND attempt >= max_attempts
+FOR UPDATE;
+
 -- name: InsertTimer :exec
 INSERT INTO timers (run_id, command_id, fire_at)
 VALUES (sqlc.arg(run_id), sqlc.arg(command_id), clock_timestamp() + sqlc.arg(delay)::interval);

@@ -60,3 +60,147 @@ message CloseRun {
   string result = 2;
   Error error = 3;
 }
+
+message Run {
+  string workflow_id = 1;
+  string run_id = 2;
+  string type = 3;
+  string queue = 4;
+  string status = 5;
+  string input = 6;
+  string result = 7;
+  string error = 8;
+  int64 last_seq = 9;
+  google.protobuf.Timestamp created_at = 10;
+  google.protobuf.Timestamp closed_at = 11;
+}
+
+message PendingStep {
+  int64 command_id = 1;
+  string name = 2;
+  int32 attempt = 3;
+  int32 max_attempts = 4;
+  // Empty while no worker holds the step.
+  string worker_id = 5;
+  string last_error = 6;
+  google.protobuf.Timestamp available_at = 7;
+}
+
+message WorkflowTask {
+  string run_id = 1;
+  int64 claim = 2;
+  repeated Event events = 3;
+}
+
+message StepTask {
+  string run_id = 1;
+  int64 command_id = 2;
+  string name = 3;
+  string input = 4;
+  int32 attempt = 5;
+  google.protobuf.Duration start_to_close = 6;
+  google.protobuf.Duration lease = 7;
+}
+
+message StepClaim {
+  string run_id = 1;
+  int64 command_id = 2;
+  string worker_id = 3;
+  int32 attempt = 4;
+}
+
+message StartWorkflowRequest {
+  string workflow_id = 1;
+  string type = 2;
+  string queue = 3;
+  string input = 4;
+}
+message StartWorkflowResponse {
+  Run run = 1;
+}
+message GetRunRequest {
+  string workflow_id = 1;
+}
+message GetRunResponse {
+  Run run = 1;
+  repeated PendingStep pending_steps = 2;
+}
+message ListRunsRequest {
+  string status = 1;
+  int32 limit = 2;
+}
+message ListRunsResponse {
+  repeated Run runs = 1;
+}
+message GetHistoryRequest {
+  string workflow_id = 1;
+}
+message GetHistoryResponse {
+  repeated Event events = 1;
+}
+message PollWorkflowTaskRequest {
+  string queue = 1;
+  string worker_id = 2;
+  int32 max_tasks = 3;
+}
+message PollWorkflowTaskResponse {
+  repeated WorkflowTask tasks = 1;
+}
+message CompleteWorkflowTaskRequest {
+  string run_id = 1;
+  string worker_id = 2;
+  int64 claim = 3;
+  int64 seen_seq = 4;
+  repeated Command commands = 5;
+  CloseRun close = 6;
+}
+message CompleteWorkflowTaskResponse {
+  // False if the workflow tried to finish while a signal or cancel request was waiting.
+  bool accepted = 1;
+}
+message FailWorkflowTaskRequest {
+  string run_id = 1;
+  string worker_id = 2;
+  int64 claim = 3;
+  Error error = 4;
+  bool mismatch = 5;
+}
+message FailWorkflowTaskResponse {}
+message PollStepTaskRequest {
+  string queue = 1;
+  string worker_id = 2;
+  int32 max_tasks = 3;
+}
+message PollStepTaskResponse {
+  repeated StepTask tasks = 1;
+}
+message CompleteStepRequest {
+  StepClaim claim = 1;
+  string result = 2;
+}
+message CompleteStepResponse {}
+message FailStepRequest {
+  StepClaim claim = 1;
+  Error error = 2;
+}
+message FailStepResponse {}
+message HeartbeatStepRequest {
+  StepClaim claim = 1;
+}
+message HeartbeatStepResponse {}
+
+service StepwellService {
+  rpc StartWorkflow(StartWorkflowRequest) returns (StartWorkflowResponse);
+  rpc GetRun(GetRunRequest) returns (GetRunResponse);
+  rpc ListRuns(ListRunsRequest) returns (ListRunsResponse);
+  rpc GetHistory(GetHistoryRequest) returns (GetHistoryResponse);
+
+  rpc PollWorkflowTask(PollWorkflowTaskRequest) returns (PollWorkflowTaskResponse);
+  rpc CompleteWorkflowTask(CompleteWorkflowTaskRequest) returns (CompleteWorkflowTaskResponse);
+  rpc FailWorkflowTask(FailWorkflowTaskRequest) returns (FailWorkflowTaskResponse);
+
+  rpc PollStepTask(PollStepTaskRequest) returns (PollStepTaskResponse);
+  rpc CompleteStep(CompleteStepRequest) returns (CompleteStepResponse);
+  rpc FailStep(FailStepRequest) returns (FailStepResponse);
+  rpc HeartbeatStep(HeartbeatStepRequest) returns (HeartbeatStepResponse);
+}

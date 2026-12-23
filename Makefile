@@ -1,0 +1,20 @@
+LINT = go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
+SQLC = go run github.com/sqlc-dev/sqlc/cmd/sqlc@v1.31.1
+BUF  = go run github.com/bufbuild/buf/cmd/buf@v1.76.0
+
+.PHONY: check lint test generate db
+
+check: lint test
+
+lint:
+	$(LINT) run ./...
+
+test:
+	go test -race ./...
+
+generate:
+	$(SQLC) generate
+	$(BUF) generate
+
+db: ## PostgreSQL alone, for development
+	docker run --rm -d --name stepwell-dev-db -e POSTGRES_PASSWORD=stepwell -p 127.0.0.1:5433:5432 postgres:17-alpine

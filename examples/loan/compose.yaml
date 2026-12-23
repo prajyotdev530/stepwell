@@ -1,0 +1,45 @@
+# Two servers, two workers and a fake bank. Leases are shorter than the default so that the
+# takeover fits in a one-minute demo.
+name: stepwell-demo
+
+x-app: &app
+  image: stepwell-demo # built once, by demo.sh
+  pull_policy: never
+  environment: &env
+    STEPWELL_TOKEN: demo-token
+    STEPWELL_SERVER: http://server-1:8233,http://server-2:8233
+    STEPWELL_DATABASE_URL: postgres://postgres:demo@postgres:5432/postgres?sslmode=disable
+    STEPWELL_LISTEN: :8233
+    STEPWELL_STEP_LEASE: 10s
+    BANK_URL: http://bank:8080
+    BANK_REPLY_DELAY: 5s
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment: {POSTGRES_PASSWORD: demo}
+    healthcheck: {test: pg_isready -U postgres -h 127.0.0.1, interval: 1s, retries: 60}
+
+  server-1: &server
+    <<: *app
+    command: stepwell server
+    depends_on: {postgres: {condition: service_healthy}}
+    ports: ["127.0.0.1:8233:8233"]
+    healthcheck: {test: wget -qO- http://127.0.0.1:8233/healthz, interval: 1s, retries: 60}
+  server-2:
+    <<: *server
+    ports: ["127.0.0.1:8234:8233"]
+
+  bank:
+    <<: *app
+    command: loan bank
+    depends_on: {server-1: {condition: service_healthy}}
+
+  worker-1: &worker
+    <<: *app
+    hostname: worker-1
+    command: loan worker
+    depends_on: {server-1: {condition: service_healthy}, server-2: {condition: service_healthy}, bank: {condition: service_started}}
+  worker-2:
+    <<: *worker
+    hostname: worker-2

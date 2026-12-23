@@ -1,4 +1,4 @@
-// Command stepwell is the Stepwell server.
+// Command stepwell is the Stepwell server and its command line tool.
 package main
 
 import (
@@ -32,7 +32,10 @@ func run(ctx context.Context, args []string) error {
 	if len(args) == 1 && args[0] == "server" {
 		return serve(ctx)
 	}
-	return errors.New("usage: stepwell server")
+	if len(args) == 0 {
+		return errors.New(usage)
+	}
+	return command(ctx, args[0], args[1:])
 }
 
 func env(name, fallback string) string {

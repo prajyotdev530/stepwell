@@ -2,7 +2,7 @@ LINT = go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
 SQLC = go run github.com/sqlc-dev/sqlc/cmd/sqlc@v1.31.1
 BUF  = go run github.com/bufbuild/buf/cmd/buf@v1.76.0
 
-.PHONY: check lint test generate db build crashtest
+.PHONY: check lint test generate db build demo crashtest
 
 check: lint test
 
@@ -14,6 +14,9 @@ test:
 
 build:
 	go build -o bin/ ./cmd/stepwell ./crashtest
+
+demo:
+	./examples/loan/demo.sh
 
 crashtest: build
 	./bin/crashtest $(ARGS)

@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package stepwell.v1;
+
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/prajyotdev530/stepwell/gen/stepwell/v1;stepwellv1";
+
+// Fields named input, result and payload carry JSON text.
+
+message Event {
+  int64 seq = 1;
+  string type = 2;
+  int64 command_id = 3;
+  string payload = 4;
+  google.protobuf.Timestamp created_at = 5;
+}
+
+message Error {
+  string message = 1;
+  bool non_retryable = 2;
+}
+
+message RetryPolicy {
+  int32 max_attempts = 1;
+  google.protobuf.Duration initial = 2;
+  google.protobuf.Duration max = 3;
+}
+
+message ScheduleStep {
+  string name = 1;
+  string input = 2;
+  RetryPolicy retry = 3;
+  google.protobuf.Duration start_to_close = 4;
+}
+
+message StartTimer {
+  google.protobuf.Duration duration = 1;
+}
+
+message WaitSignal {
+  string name = 1;
+  // Unset means the wait has no limit.
+  google.protobuf.Duration limit = 2;
+}
+
+message Command {
+  int64 command_id = 1;
+  oneof kind {
+    ScheduleStep schedule_step = 2;
+    StartTimer start_timer = 3;
+    WaitSignal wait_signal = 4;
+  }
+}
+
+message CloseRun {
+  // completed, failed or cancelled.
+  string status = 1;
+  string result = 2;
+  Error error = 3;
+}

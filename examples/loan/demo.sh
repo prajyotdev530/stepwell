@@ -42,4 +42,5 @@ compose logs --no-log-prefix bank | grep "application=$loan" | sed 's/.*op=/op=/
 payouts=$(compose logs --no-log-prefix bank | grep "application=$loan" | grep -c 'outcome="paid')
 say "Payouts made: $payouts"
 [ "$payouts" -eq 1 ]
+echo "Dashboard: http://127.0.0.1:8234/#token=demo-token (server-2, the one still running)"
 echo "Stop everything with: docker compose -p stepwell-demo down -v"

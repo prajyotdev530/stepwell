@@ -1,0 +1,33 @@
+:root { font: 15px/1.5 system-ui, sans-serif; color: #1c2b33; background: #f6f8f8; --line: #d5dddf; --done: #1f7a6d; --bad: #b3402a; --busy: #c98a12; }
+body { margin: 0; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+h1 { font-size: 22px; margin: 0; overflow-wrap: anywhere; }
+h2 { font-size: 16px; margin: 24px 0 8px; }
+a { color: #14606e; }
+table { width: 100%; border-collapse: collapse; margin-top: 16px; background: #fff; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td { font-variant-numeric: tabular-nums; }
+code, pre { font: 13px/1.5 ui-monospace, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+pre { background: #fff; border: 1px solid var(--line); padding: 12px; margin: 0; }
+details { margin-top: 24px; }
+.status { font-weight: 600; }
+.status.completed { color: var(--done); }
+.status.failed, .status.blocked { color: var(--bad); }
+.status.running { color: #8a5d05; }
+.warning { color: var(--bad); white-space: pre-wrap; }
+.signin { max-width: 320px; margin: 20vh auto; display: grid; gap: 12px; }
+.signin label { display: grid; gap: 4px; }
+input, select, button { font: inherit; padding: 6px 10px; }
+.timeline { list-style: none; margin: 16px 0 0; padding: 0; background: #fff; border: 1px solid var(--line); }
+.timeline li { display: grid; grid-template-columns: 260px 1fr 110px; gap: 16px; align-items: center; padding: 8px 12px; }
+.timeline li + li { border-top: 1px solid var(--line); }
+.what small { display: block; color: #5a6b73; overflow-wrap: anywhere; }
+.track { position: relative; height: 34px; overflow: hidden; }
+.bar { position: absolute; top: 2px; height: 10px; min-width: 4px; border-radius: 2px; background: #9fb0b6; }
+.bar.done { background: var(--done); }
+.bar.failed { background: var(--bad); }
+.bar.running { background: var(--busy); }
+.takeover { position: absolute; top: 14px; transform: translateX(-100%); padding-right: 6px; border-right: 2px solid var(--bad); color: var(--bad); font-size: 13px; white-space: nowrap; }
+.time { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; }
+@media (max-width: 700px) { .timeline li { grid-template-columns: 1fr; gap: 4px; } .time { text-align: left; } }

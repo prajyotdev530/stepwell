@@ -19,16 +19,19 @@ import (
 	"github.com/prajyotdev530/stepwell/internal/engine"
 	"github.com/prajyotdev530/stepwell/internal/history"
 	"github.com/prajyotdev530/stepwell/internal/store"
+	"github.com/prajyotdev530/stepwell/web"
 )
 
 type service struct{ e *engine.Engine }
 
-// New returns the server's HTTP handler. Every API call needs the shared token.
+// New returns the server's HTTP handler. Everything but the dashboard's
+// static files and the health check needs the shared token.
 func New(e *engine.Engine, token string) http.Handler {
 	mux := http.NewServeMux()
 	path, api := stepwellv1connect.NewStepwellServiceHandler(service{e})
 	mux.Handle(path, requireToken(token, api))
 	mux.Handle("GET /metrics", requireToken(token, promhttp.HandlerFor(e.Metrics(), promhttp.HandlerOpts{})))
+	mux.Handle("/", web.Handler())
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusOK) })
 	return mux
 }

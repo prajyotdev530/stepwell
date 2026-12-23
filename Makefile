@@ -2,7 +2,7 @@ LINT = GOTOOLCHAIN=$(shell go env GOVERSION) go run github.com/golangci/golangci
 SQLC = go run github.com/sqlc-dev/sqlc/cmd/sqlc@v1.31.1
 BUF  = go run github.com/bufbuild/buf/cmd/buf@v1.76.0
 
-.PHONY: check lint test generate db build demo crashtest
+.PHONY: check lint test generate db build web demo crashtest bench
 
 check: lint test
 
@@ -15,11 +15,17 @@ test:
 build:
 	go build -o bin/ ./cmd/stepwell ./crashtest
 
+web:
+	cd web && npm ci && npm run build
+
 demo:
 	./examples/loan/demo.sh
 
 crashtest: build
 	./bin/crashtest $(or $(ARGS),-report crashtest/report.md)
+
+bench: build
+	go run ./bench
 
 generate:
 	$(SQLC) generate

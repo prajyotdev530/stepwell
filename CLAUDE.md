@@ -16,8 +16,8 @@ Durable workflow engine in Go on PostgreSQL. Source of truth: `Stepwell PRD a du
 - `make demo` · `make crashtest` (`ARGS=-short` for CI) · `make bench`
 
 ## Tracker
-Current milestone: 4
+All milestones are done. Left to the owner: demo video, interview preparation, resume line.
 - [x] M1 replay core: schema, start (R1), replay (R2), parallel + first (R3), mismatch (R12), kill after each event
 - [x] M2 many workers: API, leases + claims (R5, R6), retries + time limits (R4, R7), small crash test
 - [x] M3 full workflows: timers (R8), signals (R9), cancel (R10), undo (R11), loan demo, CLI (R15)
-- [ ] M4 proof: full crash test (R16), dashboard (R13), metrics (R14), clean shutdown (R17), bench, README
+- [x] M4 proof: full crash test (R16), dashboard (R13), metrics (R14), clean shutdown (R17), bench, README
